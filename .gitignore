@@ -1,0 +1,11 @@
+# Secretos: el token de la API NO se puede recuperar; guárdalo aparte
+.token
+.env
+# Historias descargadas (aunque son ficticias, no se versionan)
+datos/
+resultados/registro_respuesta_SIN_TOKEN.json
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
