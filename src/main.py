@@ -268,7 +268,7 @@ def _f1(e):
     for k in ("f1", "F1", "f1_revisar"):
         if k in r:
             return float(r[k])
-    m = r.get("metricas") or r.get("metrics") or {}
+    m = r.get("metrica") or r.get("metricas") or r.get("metrics") or {}
     for k in ("f1", "F1", "f1_revisar"):
         if k in m:
             return float(m[k])
