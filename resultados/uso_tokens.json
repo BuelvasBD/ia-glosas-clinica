@@ -1,0 +1,35 @@
+{
+  "pequeno": {
+    "llamadas": 140,
+    "tokens_entrada": 559335,
+    "tokens_salida": 2226
+  },
+  "grande": {
+    "llamadas": 236,
+    "tokens_entrada": 1014140,
+    "tokens_salida": 23434
+  },
+  "ocr_multimodal": {
+    "llamadas": 60,
+    "tokens_entrada": 64859,
+    "tokens_salida": 159160
+  },
+  "verificacion_soporte": {
+    "llamadas": 217,
+    "tokens_entrada": 964905,
+    "tokens_salida": 21481
+  },
+  "total": {
+    "tokens_entrada": 2603239,
+    "tokens_salida": 206301
+  },
+  "reparto_etapas": {
+    "grande": 236,
+    "pequeno_bajo": 64
+  },
+  "modelos": {
+    "pequeno": "gemini-2.5-flash-lite",
+    "grande": "gemini-3.1-flash-lite",
+    "backend": "openai"
+  }
+}

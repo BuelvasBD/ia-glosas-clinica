@@ -1,0 +1,84 @@
+[
+  {
+    "fecha": "2026-11-28T21:28:59",
+    "corte": 0.5,
+    "umbral_bajo": 0.15,
+    "umbral_alto": 1.01,
+    "revisar": 240,
+    "tokens_entrada": 1638334,
+    "tokens_salida": 184820,
+    "respuesta": {
+      "ok": true,
+      "envio_id": 128,
+      "equipo": "Ayala-Buelvas IA Glosas",
+      "metrica": {
+        "historias_evaluadas": 300,
+        "precision_revisar": 0.125,
+        "recall_revisar": 1.0,
+        "f1_revisar": 0.2222,
+        "matriz_confusion": {
+          "verdaderos_positivos": 30,
+          "falsos_positivos": 210,
+          "falsos_negativos": 0,
+          "verdaderos_negativos": 60
+        },
+        "acierto_causa": 0.8667,
+        "glosas_evaluadas": 30,
+        "tasa_revision_humana": 0.8,
+        "tokens_entrada": 1638334,
+        "tokens_salida": 184820,
+        "tokens_totales": 1823154,
+        "modelos": [
+          "gemini-3.1-flash-lite",
+          "gemini-flash-lite-latest"
+        ]
+      },
+      "codigo_verificacion": "CLX-128-B687-2193",
+      "envios_hoy": 1,
+      "limite_diario": 20,
+      "recibido_en": "2026-11-29T02:29:00.165797+00:00",
+      "nota": "La API no revela qué historias fallaron; revisa tus métricas y vuelve a intentar."
+    }
+  },
+  {
+    "fecha": "2026-11-28T21:34:02",
+    "corte": "causas cie10_no_coincide + tarifa",
+    "umbral_bajo": 0.15,
+    "umbral_alto": 1.01,
+    "revisar": 23,
+    "tokens_entrada": 1638334,
+    "tokens_salida": 184820,
+    "respuesta": {
+      "ok": true,
+      "envio_id": 129,
+      "equipo": "Ayala-Buelvas IA Glosas",
+      "metrica": {
+        "historias_evaluadas": 300,
+        "precision_revisar": 0.913,
+        "recall_revisar": 0.7,
+        "f1_revisar": 0.7925,
+        "matriz_confusion": {
+          "verdaderos_positivos": 21,
+          "falsos_positivos": 2,
+          "falsos_negativos": 9,
+          "verdaderos_negativos": 268
+        },
+        "acierto_causa": 0.7,
+        "glosas_evaluadas": 30,
+        "tasa_revision_humana": 0.0767,
+        "tokens_entrada": 1638334,
+        "tokens_salida": 184820,
+        "tokens_totales": 1823154,
+        "modelos": [
+          "gemini-3.1-flash-lite",
+          "gemini-flash-lite-latest"
+        ]
+      },
+      "codigo_verificacion": "CLX-129-E456-DF77",
+      "envios_hoy": 2,
+      "limite_diario": 20,
+      "recibido_en": "2026-11-29T02:34:02.455467+00:00",
+      "nota": "La API no revela qué historias fallaron; revisa tus métricas y vuelve a intentar."
+    }
+  }
+]

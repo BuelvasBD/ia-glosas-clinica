@@ -1,0 +1,12 @@
+{
+  "equipo_id": 63,
+  "nombre": "Ayala-Buelvas IA Glosas",
+  "integrantes": [
+    "Orlando José Ayala Cassiani IV",
+    "Daniel José Buelvas Donado"
+  ],
+  "limite_equipos": 60,
+  "aviso": "guarda el token: no se puede recuperar; la API no lo vuelve a mostrar.",
+  "creado_en": "2026-11-29T00:35:21.955800+00:00",
+  "registrado_en": "2026-11-28T19:35:21"
+}

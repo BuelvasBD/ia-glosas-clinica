@@ -1,0 +1,2702 @@
+[
+  {
+    "id": 1,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.9,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 7404,
+    "tokens_salida": 2800
+  },
+  {
+    "id": 2,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.85,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 7352,
+    "tokens_salida": 2725
+  },
+  {
+    "id": 3,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 1.0,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 3096,
+    "tokens_salida": 15
+  },
+  {
+    "id": 4,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 1.0,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 3117,
+    "tokens_salida": 16
+  },
+  {
+    "id": 5,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 1.0,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 3093,
+    "tokens_salida": 16
+  },
+  {
+    "id": 6,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 1.0,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 3089,
+    "tokens_salida": 16
+  },
+  {
+    "id": 7,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.85,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 6306,
+    "tokens_salida": 73
+  },
+  {
+    "id": 8,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.85,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 6266,
+    "tokens_salida": 67
+  },
+  {
+    "id": 9,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.85,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 6202,
+    "tokens_salida": 70
+  },
+  {
+    "id": 10,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 1.0,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 3067,
+    "tokens_salida": 16
+  },
+  {
+    "id": 11,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 1.0,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 3106,
+    "tokens_salida": 16
+  },
+  {
+    "id": 12,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 1.0,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 8838,
+    "tokens_salida": 15
+  },
+  {
+    "id": 13,
+    "riesgo": "revisar",
+    "causa": "tarifa_contrato",
+    "confianza": 0.0,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 4163,
+    "tokens_salida": 2647
+  },
+  {
+    "id": 14,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 1.0,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 3144,
+    "tokens_salida": 16
+  },
+  {
+    "id": 15,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 17694,
+    "tokens_salida": 83
+  },
+  {
+    "id": 16,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.85,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 6278,
+    "tokens_salida": 123
+  },
+  {
+    "id": 17,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 0.95,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 3102,
+    "tokens_salida": 16
+  },
+  {
+    "id": 18,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.85,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 7364,
+    "tokens_salida": 2758
+  },
+  {
+    "id": 19,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.85,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 6246,
+    "tokens_salida": 67
+  },
+  {
+    "id": 20,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 17690,
+    "tokens_salida": 74
+  },
+  {
+    "id": 21,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 1.0,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 4158,
+    "tokens_salida": 2640
+  },
+  {
+    "id": 22,
+    "riesgo": "revisar",
+    "causa": "tarifa_contrato",
+    "confianza": 0.0,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 3124,
+    "tokens_salida": 15
+  },
+  {
+    "id": 23,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 0.9,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 8720,
+    "tokens_salida": 16
+  },
+  {
+    "id": 24,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.85,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 6268,
+    "tokens_salida": 97
+  },
+  {
+    "id": 25,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 0.9,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 3094,
+    "tokens_salida": 16
+  },
+  {
+    "id": 26,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 1.0,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 3083,
+    "tokens_salida": 16
+  },
+  {
+    "id": 27,
+    "riesgo": "revisar",
+    "causa": "tarifa_contrato",
+    "confianza": 0.0,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 3124,
+    "tokens_salida": 16
+  },
+  {
+    "id": 28,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 1.0,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 8780,
+    "tokens_salida": 16
+  },
+  {
+    "id": 29,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.9,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 6272,
+    "tokens_salida": 114
+  },
+  {
+    "id": 30,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.85,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 6200,
+    "tokens_salida": 106
+  },
+  {
+    "id": 31,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 0.9,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 8841,
+    "tokens_salida": 15
+  },
+  {
+    "id": 32,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 1.0,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 3036,
+    "tokens_salida": 16
+  },
+  {
+    "id": 33,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 1.0,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 4184,
+    "tokens_salida": 2665
+  },
+  {
+    "id": 34,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.85,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 6158,
+    "tokens_salida": 66
+  },
+  {
+    "id": 35,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.85,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 17362,
+    "tokens_salida": 70
+  },
+  {
+    "id": 36,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.9,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 6204,
+    "tokens_salida": 92
+  },
+  {
+    "id": 37,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.9,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 6206,
+    "tokens_salida": 69
+  },
+  {
+    "id": 38,
+    "riesgo": "revisar",
+    "causa": "cie10_no_coincide",
+    "confianza": 0.95,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 17328,
+    "tokens_salida": 85
+  },
+  {
+    "id": 39,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.85,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 6240,
+    "tokens_salida": 68
+  },
+  {
+    "id": 40,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 1.0,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 4190,
+    "tokens_salida": 2672
+  },
+  {
+    "id": 41,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 1.0,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 3077,
+    "tokens_salida": 16
+  },
+  {
+    "id": 42,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.9,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 6132,
+    "tokens_salida": 84
+  },
+  {
+    "id": 43,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.9,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 6184,
+    "tokens_salida": 74
+  },
+  {
+    "id": 44,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.85,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 6252,
+    "tokens_salida": 87
+  },
+  {
+    "id": 45,
+    "riesgo": "revisar",
+    "causa": "cie10_no_coincide",
+    "confianza": 0.85,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 7329,
+    "tokens_salida": 2729
+  },
+  {
+    "id": 46,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 0.9,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 3088,
+    "tokens_salida": 16
+  },
+  {
+    "id": 47,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.85,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 6296,
+    "tokens_salida": 123
+  },
+  {
+    "id": 48,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.85,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 6284,
+    "tokens_salida": 74
+  },
+  {
+    "id": 49,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.85,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 7298,
+    "tokens_salida": 2718
+  },
+  {
+    "id": 50,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 0.95,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 3118,
+    "tokens_salida": 16
+  },
+  {
+    "id": 51,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.85,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 6280,
+    "tokens_salida": 82
+  },
+  {
+    "id": 52,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.9,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 6360,
+    "tokens_salida": 107
+  },
+  {
+    "id": 53,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.9,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 7230,
+    "tokens_salida": 2695
+  },
+  {
+    "id": 54,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.85,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 6130,
+    "tokens_salida": 73
+  },
+  {
+    "id": 55,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.9,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 6410,
+    "tokens_salida": 69
+  },
+  {
+    "id": 56,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.9,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 6358,
+    "tokens_salida": 69
+  },
+  {
+    "id": 57,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 1.0,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 3147,
+    "tokens_salida": 15
+  },
+  {
+    "id": 58,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.85,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 6202,
+    "tokens_salida": 69
+  },
+  {
+    "id": 59,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 1.0,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 3157,
+    "tokens_salida": 16
+  },
+  {
+    "id": 60,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 1.0,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 8861,
+    "tokens_salida": 16
+  },
+  {
+    "id": 61,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.85,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 6244,
+    "tokens_salida": 106
+  },
+  {
+    "id": 62,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 17326,
+    "tokens_salida": 104
+  },
+  {
+    "id": 63,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 1.0,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 3150,
+    "tokens_salida": 16
+  },
+  {
+    "id": 64,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 1.0,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 4136,
+    "tokens_salida": 2618
+  },
+  {
+    "id": 65,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 1.0,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 3102,
+    "tokens_salida": 15
+  },
+  {
+    "id": 66,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.85,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 7288,
+    "tokens_salida": 2741
+  },
+  {
+    "id": 67,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.85,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 6122,
+    "tokens_salida": 86
+  },
+  {
+    "id": 68,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 1.0,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 3036,
+    "tokens_salida": 16
+  },
+  {
+    "id": 69,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 1.0,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 4169,
+    "tokens_salida": 2646
+  },
+  {
+    "id": 70,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.85,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 7268,
+    "tokens_salida": 2718
+  },
+  {
+    "id": 71,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 0.9,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 8659,
+    "tokens_salida": 15
+  },
+  {
+    "id": 72,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 1.0,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 3098,
+    "tokens_salida": 16
+  },
+  {
+    "id": 73,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.85,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 6208,
+    "tokens_salida": 106
+  },
+  {
+    "id": 74,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 1.0,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 3107,
+    "tokens_salida": 16
+  },
+  {
+    "id": 75,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 1.0,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 4133,
+    "tokens_salida": 2615
+  },
+  {
+    "id": 76,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 6148,
+    "tokens_salida": 105
+  },
+  {
+    "id": 77,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.85,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 6214,
+    "tokens_salida": 74
+  },
+  {
+    "id": 78,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.85,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 6110,
+    "tokens_salida": 75
+  },
+  {
+    "id": 79,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.85,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 6260,
+    "tokens_salida": 127
+  },
+  {
+    "id": 80,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.85,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 6236,
+    "tokens_salida": 102
+  },
+  {
+    "id": 81,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.85,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 6150,
+    "tokens_salida": 72
+  },
+  {
+    "id": 82,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.85,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 6258,
+    "tokens_salida": 90
+  },
+  {
+    "id": 83,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.85,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 7392,
+    "tokens_salida": 2757
+  },
+  {
+    "id": 84,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.85,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 6268,
+    "tokens_salida": 119
+  },
+  {
+    "id": 85,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 0.9,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 3128,
+    "tokens_salida": 16
+  },
+  {
+    "id": 86,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 1.0,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 4151,
+    "tokens_salida": 2632
+  },
+  {
+    "id": 87,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 1.0,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 3070,
+    "tokens_salida": 15
+  },
+  {
+    "id": 88,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 1.0,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 4167,
+    "tokens_salida": 2649
+  },
+  {
+    "id": 89,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 1.0,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 3183,
+    "tokens_salida": 16
+  },
+  {
+    "id": 90,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.9,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 7460,
+    "tokens_salida": 2821
+  },
+  {
+    "id": 91,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.85,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 7198,
+    "tokens_salida": 2667
+  },
+  {
+    "id": 92,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 1.0,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 3037,
+    "tokens_salida": 16
+  },
+  {
+    "id": 93,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 0.9,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 3106,
+    "tokens_salida": 16
+  },
+  {
+    "id": 94,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.9,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 17340,
+    "tokens_salida": 57
+  },
+  {
+    "id": 95,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 0.95,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 8682,
+    "tokens_salida": 16
+  },
+  {
+    "id": 96,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 0.95,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 8890,
+    "tokens_salida": 16
+  },
+  {
+    "id": 97,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 1.0,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 3055,
+    "tokens_salida": 16
+  },
+  {
+    "id": 98,
+    "riesgo": "revisar",
+    "causa": "cie10_no_coincide",
+    "confianza": 0.95,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 6212,
+    "tokens_salida": 97
+  },
+  {
+    "id": 99,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 1.0,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 3186,
+    "tokens_salida": 16
+  },
+  {
+    "id": 100,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.85,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 6314,
+    "tokens_salida": 72
+  },
+  {
+    "id": 101,
+    "riesgo": "revisar",
+    "causa": "cie10_no_coincide",
+    "confianza": 0.95,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 6302,
+    "tokens_salida": 99
+  },
+  {
+    "id": 102,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.85,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 7334,
+    "tokens_salida": 2790
+  },
+  {
+    "id": 103,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 1.0,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 8763,
+    "tokens_salida": 15
+  },
+  {
+    "id": 104,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.85,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 6290,
+    "tokens_salida": 72
+  },
+  {
+    "id": 105,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 1.0,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 3122,
+    "tokens_salida": 16
+  },
+  {
+    "id": 106,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.85,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 6282,
+    "tokens_salida": 111
+  },
+  {
+    "id": 107,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.85,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 7284,
+    "tokens_salida": 2698
+  },
+  {
+    "id": 108,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 1.0,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 4206,
+    "tokens_salida": 2688
+  },
+  {
+    "id": 109,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 0.95,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 8777,
+    "tokens_salida": 16
+  },
+  {
+    "id": 110,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.85,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 6244,
+    "tokens_salida": 69
+  },
+  {
+    "id": 111,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 1.0,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 4202,
+    "tokens_salida": 2634
+  },
+  {
+    "id": 112,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.9,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 6262,
+    "tokens_salida": 57
+  },
+  {
+    "id": 113,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.85,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 6324,
+    "tokens_salida": 93
+  },
+  {
+    "id": 114,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 1.0,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 3102,
+    "tokens_salida": 15
+  },
+  {
+    "id": 115,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.85,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 6230,
+    "tokens_salida": 101
+  },
+  {
+    "id": 116,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 17868,
+    "tokens_salida": 69
+  },
+  {
+    "id": 117,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.9,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 6332,
+    "tokens_salida": 68
+  },
+  {
+    "id": 118,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 1.0,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 3119,
+    "tokens_salida": 16
+  },
+  {
+    "id": 119,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 1.0,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 3060,
+    "tokens_salida": 15
+  },
+  {
+    "id": 120,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 1.0,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 8793,
+    "tokens_salida": 16
+  },
+  {
+    "id": 121,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.9,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 6406,
+    "tokens_salida": 107
+  },
+  {
+    "id": 122,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.85,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 6356,
+    "tokens_salida": 73
+  },
+  {
+    "id": 123,
+    "riesgo": "revisar",
+    "causa": "tarifa_contrato",
+    "confianza": 0.0,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 4180,
+    "tokens_salida": 2661
+  },
+  {
+    "id": 124,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 1.0,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 3083,
+    "tokens_salida": 16
+  },
+  {
+    "id": 125,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 1.0,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 8707,
+    "tokens_salida": 15
+  },
+  {
+    "id": 126,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 0.95,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 3116,
+    "tokens_salida": 16
+  },
+  {
+    "id": 127,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.9,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 7296,
+    "tokens_salida": 2708
+  },
+  {
+    "id": 128,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.85,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 6276,
+    "tokens_salida": 108
+  },
+  {
+    "id": 129,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 1.0,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 3132,
+    "tokens_salida": 15
+  },
+  {
+    "id": 130,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 1.0,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 4161,
+    "tokens_salida": 2643
+  },
+  {
+    "id": 131,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.9,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 6134,
+    "tokens_salida": 66
+  },
+  {
+    "id": 132,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.85,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 6192,
+    "tokens_salida": 57
+  },
+  {
+    "id": 133,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.9,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 7424,
+    "tokens_salida": 2784
+  },
+  {
+    "id": 134,
+    "riesgo": "revisar",
+    "causa": "cie10_no_coincide",
+    "confianza": 0.95,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 17386,
+    "tokens_salida": 89
+  },
+  {
+    "id": 135,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.85,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 6252,
+    "tokens_salida": 108
+  },
+  {
+    "id": 136,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3132,
+    "tokens_salida": 111
+  },
+  {
+    "id": 137,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 1.0,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 3133,
+    "tokens_salida": 15
+  },
+  {
+    "id": 138,
+    "riesgo": "bajo",
+    "causa": null,
+    "confianza": 1.0,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 4206,
+    "tokens_salida": 2688
+  },
+  {
+    "id": 139,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.85,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 6234,
+    "tokens_salida": 93
+  },
+  {
+    "id": 140,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 17598,
+    "tokens_salida": 57
+  },
+  {
+    "id": 141,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.85,
+    "modelo": "gemini-flash-lite-latest",
+    "tokens_entrada": 17800,
+    "tokens_salida": 72
+  },
+  {
+    "id": 142,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 4187,
+    "tokens_salida": 2730
+  },
+  {
+    "id": 143,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.9,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3125,
+    "tokens_salida": 122
+  },
+  {
+    "id": 144,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 4253,
+    "tokens_salida": 2760
+  },
+  {
+    "id": 145,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3122,
+    "tokens_salida": 130
+  },
+  {
+    "id": 146,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 4213,
+    "tokens_salida": 2768
+  },
+  {
+    "id": 147,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3157,
+    "tokens_salida": 106
+  },
+  {
+    "id": 148,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.9,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3135,
+    "tokens_salida": 129
+  },
+  {
+    "id": 149,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.85,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3102,
+    "tokens_salida": 126
+  },
+  {
+    "id": 150,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.9,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3127,
+    "tokens_salida": 99
+  },
+  {
+    "id": 151,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.9,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3163,
+    "tokens_salida": 112
+  },
+  {
+    "id": 152,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 8930,
+    "tokens_salida": 92
+  },
+  {
+    "id": 153,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3107,
+    "tokens_salida": 120
+  },
+  {
+    "id": 154,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.9,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3155,
+    "tokens_salida": 124
+  },
+  {
+    "id": 155,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 4247,
+    "tokens_salida": 2810
+  },
+  {
+    "id": 156,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3119,
+    "tokens_salida": 129
+  },
+  {
+    "id": 157,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 8833,
+    "tokens_salida": 120
+  },
+  {
+    "id": 158,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 4187,
+    "tokens_salida": 2742
+  },
+  {
+    "id": 159,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3139,
+    "tokens_salida": 85
+  },
+  {
+    "id": 160,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.9,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 8813,
+    "tokens_salida": 105
+  },
+  {
+    "id": 161,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 8745,
+    "tokens_salida": 105
+  },
+  {
+    "id": 162,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3170,
+    "tokens_salida": 108
+  },
+  {
+    "id": 163,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3099,
+    "tokens_salida": 107
+  },
+  {
+    "id": 164,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3099,
+    "tokens_salida": 132
+  },
+  {
+    "id": 165,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 4238,
+    "tokens_salida": 2814
+  },
+  {
+    "id": 166,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.9,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3221,
+    "tokens_salida": 114
+  },
+  {
+    "id": 167,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3113,
+    "tokens_salida": 121
+  },
+  {
+    "id": 168,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 8836,
+    "tokens_salida": 127
+  },
+  {
+    "id": 169,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3123,
+    "tokens_salida": 127
+  },
+  {
+    "id": 170,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3122,
+    "tokens_salida": 113
+  },
+  {
+    "id": 171,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3159,
+    "tokens_salida": 116
+  },
+  {
+    "id": 172,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.9,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 4240,
+    "tokens_salida": 2775
+  },
+  {
+    "id": 173,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 4218,
+    "tokens_salida": 2798
+  },
+  {
+    "id": 174,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3128,
+    "tokens_salida": 127
+  },
+  {
+    "id": 175,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3060,
+    "tokens_salida": 126
+  },
+  {
+    "id": 176,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 8967,
+    "tokens_salida": 99
+  },
+  {
+    "id": 177,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 4245,
+    "tokens_salida": 2796
+  },
+  {
+    "id": 178,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 8854,
+    "tokens_salida": 167
+  },
+  {
+    "id": 179,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.9,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 8725,
+    "tokens_salida": 107
+  },
+  {
+    "id": 180,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 8842,
+    "tokens_salida": 150
+  },
+  {
+    "id": 181,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3167,
+    "tokens_salida": 146
+  },
+  {
+    "id": 182,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.9,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3200,
+    "tokens_salida": 116
+  },
+  {
+    "id": 183,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.9,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3136,
+    "tokens_salida": 94
+  },
+  {
+    "id": 184,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3204,
+    "tokens_salida": 103
+  },
+  {
+    "id": 185,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3093,
+    "tokens_salida": 114
+  },
+  {
+    "id": 186,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 4181,
+    "tokens_salida": 2731
+  },
+  {
+    "id": 187,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.85,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3099,
+    "tokens_salida": 103
+  },
+  {
+    "id": 188,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 8957,
+    "tokens_salida": 112
+  },
+  {
+    "id": 189,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3103,
+    "tokens_salida": 103
+  },
+  {
+    "id": 190,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3093,
+    "tokens_salida": 118
+  },
+  {
+    "id": 191,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 8676,
+    "tokens_salida": 82
+  },
+  {
+    "id": 192,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 4272,
+    "tokens_salida": 2805
+  },
+  {
+    "id": 193,
+    "riesgo": "revisar",
+    "causa": "cie10_no_coincide",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3161,
+    "tokens_salida": 118
+  },
+  {
+    "id": 194,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3141,
+    "tokens_salida": 114
+  },
+  {
+    "id": 195,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 8806,
+    "tokens_salida": 101
+  },
+  {
+    "id": 196,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3212,
+    "tokens_salida": 119
+  },
+  {
+    "id": 197,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.9,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 8833,
+    "tokens_salida": 89
+  },
+  {
+    "id": 198,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 4216,
+    "tokens_salida": 2771
+  },
+  {
+    "id": 199,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3168,
+    "tokens_salida": 115
+  },
+  {
+    "id": 200,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3137,
+    "tokens_salida": 127
+  },
+  {
+    "id": 201,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 8884,
+    "tokens_salida": 99
+  },
+  {
+    "id": 202,
+    "riesgo": "revisar",
+    "causa": "cie10_no_coincide",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3154,
+    "tokens_salida": 98
+  },
+  {
+    "id": 203,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3145,
+    "tokens_salida": 110
+  },
+  {
+    "id": 204,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.85,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3178,
+    "tokens_salida": 109
+  },
+  {
+    "id": 205,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.9,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 4210,
+    "tokens_salida": 2739
+  },
+  {
+    "id": 206,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3150,
+    "tokens_salida": 111
+  },
+  {
+    "id": 207,
+    "riesgo": "revisar",
+    "causa": "cie10_no_coincide",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3151,
+    "tokens_salida": 104
+  },
+  {
+    "id": 208,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3112,
+    "tokens_salida": 124
+  },
+  {
+    "id": 209,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.85,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3104,
+    "tokens_salida": 126
+  },
+  {
+    "id": 210,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3212,
+    "tokens_salida": 108
+  },
+  {
+    "id": 211,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.9,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3140,
+    "tokens_salida": 127
+  },
+  {
+    "id": 212,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 9069,
+    "tokens_salida": 116
+  },
+  {
+    "id": 213,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3114,
+    "tokens_salida": 128
+  },
+  {
+    "id": 214,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3132,
+    "tokens_salida": 129
+  },
+  {
+    "id": 215,
+    "riesgo": "revisar",
+    "causa": "cie10_no_coincide",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3180,
+    "tokens_salida": 137
+  },
+  {
+    "id": 216,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3110,
+    "tokens_salida": 107
+  },
+  {
+    "id": 217,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 8933,
+    "tokens_salida": 54
+  },
+  {
+    "id": 218,
+    "riesgo": "revisar",
+    "causa": "cie10_no_coincide",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 4214,
+    "tokens_salida": 2762
+  },
+  {
+    "id": 219,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3143,
+    "tokens_salida": 138
+  },
+  {
+    "id": 220,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 8844,
+    "tokens_salida": 108
+  },
+  {
+    "id": 221,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3200,
+    "tokens_salida": 130
+  },
+  {
+    "id": 222,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3144,
+    "tokens_salida": 121
+  },
+  {
+    "id": 223,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.9,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3162,
+    "tokens_salida": 114
+  },
+  {
+    "id": 224,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 8981,
+    "tokens_salida": 92
+  },
+  {
+    "id": 225,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3139,
+    "tokens_salida": 109
+  },
+  {
+    "id": 226,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.9,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3163,
+    "tokens_salida": 123
+  },
+  {
+    "id": 227,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.9,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3112,
+    "tokens_salida": 101
+  },
+  {
+    "id": 228,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 8773,
+    "tokens_salida": 93
+  },
+  {
+    "id": 229,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 8861,
+    "tokens_salida": 91
+  },
+  {
+    "id": 230,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3191,
+    "tokens_salida": 111
+  },
+  {
+    "id": 231,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 8773,
+    "tokens_salida": 121
+  },
+  {
+    "id": 232,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3097,
+    "tokens_salida": 112
+  },
+  {
+    "id": 233,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3155,
+    "tokens_salida": 128
+  },
+  {
+    "id": 234,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3116,
+    "tokens_salida": 124
+  },
+  {
+    "id": 235,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3099,
+    "tokens_salida": 117
+  },
+  {
+    "id": 236,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 9088,
+    "tokens_salida": 108
+  },
+  {
+    "id": 237,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3188,
+    "tokens_salida": 133
+  },
+  {
+    "id": 238,
+    "riesgo": "revisar",
+    "causa": "cie10_no_coincide",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3154,
+    "tokens_salida": 113
+  },
+  {
+    "id": 239,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.9,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3159,
+    "tokens_salida": 107
+  },
+  {
+    "id": 240,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.9,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3083,
+    "tokens_salida": 117
+  },
+  {
+    "id": 241,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3176,
+    "tokens_salida": 111
+  },
+  {
+    "id": 242,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.9,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3140,
+    "tokens_salida": 102
+  },
+  {
+    "id": 243,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.9,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3196,
+    "tokens_salida": 71
+  },
+  {
+    "id": 244,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.9,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3133,
+    "tokens_salida": 111
+  },
+  {
+    "id": 245,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.9,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 4250,
+    "tokens_salida": 2778
+  },
+  {
+    "id": 246,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3156,
+    "tokens_salida": 89
+  },
+  {
+    "id": 247,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 4216,
+    "tokens_salida": 2767
+  },
+  {
+    "id": 248,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.9,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 4215,
+    "tokens_salida": 2798
+  },
+  {
+    "id": 249,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3140,
+    "tokens_salida": 114
+  },
+  {
+    "id": 250,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3138,
+    "tokens_salida": 105
+  },
+  {
+    "id": 251,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 8682,
+    "tokens_salida": 115
+  },
+  {
+    "id": 252,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 8845,
+    "tokens_salida": 96
+  },
+  {
+    "id": 253,
+    "riesgo": "revisar",
+    "causa": "cie10_no_coincide",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 4251,
+    "tokens_salida": 2790
+  },
+  {
+    "id": 254,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3115,
+    "tokens_salida": 125
+  },
+  {
+    "id": 255,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 4248,
+    "tokens_salida": 2819
+  },
+  {
+    "id": 256,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 4190,
+    "tokens_salida": 2750
+  },
+  {
+    "id": 257,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3160,
+    "tokens_salida": 117
+  },
+  {
+    "id": 258,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3183,
+    "tokens_salida": 126
+  },
+  {
+    "id": 259,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 8721,
+    "tokens_salida": 132
+  },
+  {
+    "id": 260,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3153,
+    "tokens_salida": 113
+  },
+  {
+    "id": 261,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3149,
+    "tokens_salida": 109
+  },
+  {
+    "id": 262,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.9,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3114,
+    "tokens_salida": 112
+  },
+  {
+    "id": 263,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 8765,
+    "tokens_salida": 122
+  },
+  {
+    "id": 264,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 8921,
+    "tokens_salida": 87
+  },
+  {
+    "id": 265,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 8861,
+    "tokens_salida": 130
+  },
+  {
+    "id": 266,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3175,
+    "tokens_salida": 80
+  },
+  {
+    "id": 267,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 4229,
+    "tokens_salida": 2758
+  },
+  {
+    "id": 268,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3135,
+    "tokens_salida": 121
+  },
+  {
+    "id": 269,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 4204,
+    "tokens_salida": 2743
+  },
+  {
+    "id": 270,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.85,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3151,
+    "tokens_salida": 119
+  },
+  {
+    "id": 271,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.9,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 4235,
+    "tokens_salida": 2784
+  },
+  {
+    "id": 272,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 4210,
+    "tokens_salida": 2786
+  },
+  {
+    "id": 273,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3102,
+    "tokens_salida": 118
+  },
+  {
+    "id": 274,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3106,
+    "tokens_salida": 117
+  },
+  {
+    "id": 275,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.9,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3154,
+    "tokens_salida": 107
+  },
+  {
+    "id": 276,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3183,
+    "tokens_salida": 114
+  },
+  {
+    "id": 277,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 8877,
+    "tokens_salida": 92
+  },
+  {
+    "id": 278,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 4237,
+    "tokens_salida": 2794
+  },
+  {
+    "id": 279,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 8819,
+    "tokens_salida": 97
+  },
+  {
+    "id": 280,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.9,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3147,
+    "tokens_salida": 85
+  },
+  {
+    "id": 281,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.85,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3124,
+    "tokens_salida": 108
+  },
+  {
+    "id": 282,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.9,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 4328,
+    "tokens_salida": 2872
+  },
+  {
+    "id": 283,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 8818,
+    "tokens_salida": 96
+  },
+  {
+    "id": 284,
+    "riesgo": "revisar",
+    "causa": "cie10_no_coincide",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3128,
+    "tokens_salida": 111
+  },
+  {
+    "id": 285,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.9,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 4168,
+    "tokens_salida": 2714
+  },
+  {
+    "id": 286,
+    "riesgo": "revisar",
+    "causa": "cie10_no_coincide",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 4212,
+    "tokens_salida": 2746
+  },
+  {
+    "id": 287,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.85,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 4238,
+    "tokens_salida": 2805
+  },
+  {
+    "id": 288,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 8770,
+    "tokens_salida": 142
+  },
+  {
+    "id": 289,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 8828,
+    "tokens_salida": 117
+  },
+  {
+    "id": 290,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 8509,
+    "tokens_salida": 120
+  },
+  {
+    "id": 291,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 8824,
+    "tokens_salida": 100
+  },
+  {
+    "id": 292,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3142,
+    "tokens_salida": 103
+  },
+  {
+    "id": 293,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 8828,
+    "tokens_salida": 109
+  },
+  {
+    "id": 294,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 8973,
+    "tokens_salida": 123
+  },
+  {
+    "id": 295,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 8800,
+    "tokens_salida": 113
+  },
+  {
+    "id": 296,
+    "riesgo": "revisar",
+    "causa": "cie10_no_coincide",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 4219,
+    "tokens_salida": 2793
+  },
+  {
+    "id": 297,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.85,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 4218,
+    "tokens_salida": 2778
+  },
+  {
+    "id": 298,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3181,
+    "tokens_salida": 112
+  },
+  {
+    "id": 299,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3096,
+    "tokens_salida": 103
+  },
+  {
+    "id": 300,
+    "riesgo": "revisar",
+    "causa": "falta_soporte",
+    "confianza": 0.95,
+    "modelo": "gemini-3.1-flash-lite",
+    "tokens_entrada": 3115,
+    "tokens_salida": 133
+  }
+]

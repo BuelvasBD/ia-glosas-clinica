@@ -1,0 +1,304 @@
+{
+  "salud": {
+    "ok": true,
+    "historias": 300,
+    "version": "1.0.0",
+    "documentacion": "/api/clinica/docs"
+  },
+  "listado_claves": [
+    "pagina",
+    "tam",
+    "total",
+    "paginas",
+    "historias"
+  ],
+  "listado_ejemplo": {
+    "pagina": 1,
+    "tam": 3,
+    "total": 300,
+    "paginas": 100,
+    "historias": [
+      {
+        "id": 1,
+        "tipo": "corta",
+        "eps": "EPS Mar Caribe",
+        "fecha_atencion": "2026-10-21",
+        "fecha_radicacion": "2026-10-27",
+        "cie10_facturado": "J18.9",
+        "procedimiento": "890201",
+        "valor_cop": 185000,
+        "escaneada": true
+      },
+      {
+        "id": 2,
+        "tipo": "corta",
+        "eps": "EPS Guajira Salud",
+        "fecha_atencion": "2026-10-29",
+        "fecha_radicacion": "2026-10-31",
+        "cie10_facturado": "E11.9",
+        "procedimiento": "890201",
+        "valor_cop": 173900,
+        "escaneada": true
+      },
+      {
+        "id": 3,
+        "tipo": "corta",
+        "eps": "EPS Ciénaga Vida",
+        "fecha_atencion": "2026-10-21",
+        "fecha_radicacion": "2026-10-29",
+        "cie10_facturado": "S72.001",
+        "procedimiento": "890201",
+        "valor_cop": 199800,
+        "escaneada": false
+      }
+    ]
+  },
+  "detalle_ejemplo": {
+    "id": 1,
+    "tipo": "corta",
+    "eps": "EPS Mar Caribe",
+    "fecha_atencion": "2026-10-21",
+    "fecha_radicacion": "2026-10-27",
+    "cie10_facturado": "J18.9",
+    "procedimiento": "890201",
+    "valor_cop": 185000,
+    "escaneada": true,
+    "texto": null,
+    "url_imagen": "/api/clinica/historias/1/imagen",
+    "nota": "Historia escaneada: descarga la imagen y aplica OCR antes de clasificar."
+  },
+  "detalle_escaneada": {
+    "id": 1,
+    "tipo": "corta",
+    "eps": "EPS Mar Caribe",
+    "fecha_atencion": "2026-10-21",
+    "fecha_radicacion": "2026-10-27",
+    "cie10_facturado": "J18.9",
+    "procedimiento": "890201",
+    "valor_cop": 185000,
+    "escaneada": true,
+    "texto": null,
+    "url_imagen": "/api/clinica/historias/1/imagen",
+    "nota": "Historia escaneada: descarga la imagen y aplica OCR antes de clasificar."
+  },
+  "imagen_content_type": "image/png",
+  "imagen_bytes": 592067,
+  "tarifas_ejemplo": {
+    "moneda": "COP",
+    "vigencia": "2026-10",
+    "eps": {
+      "EPS Atlántico Salud": {
+        "432001": {
+          "procedimiento": "Endoscopia digestiva alta",
+          "valor_cop": 1312500
+        },
+        "740101": {
+          "procedimiento": "Radiografía de tórax",
+          "valor_cop": 173200
+        },
+        "879101": {
+          "procedimiento": "Ecografía abdominal",
+          "valor_cop": 336000
+        },
+        "890201": {
+          "procedimiento": "Consulta de urgencias",
+          "valor_cop": 194200
+        },
+        "890301": {
+          "procedimiento": "Consulta externa especializada",
+          "valor_cop": 252000
+        },
+        "890701": {
+          "procedimiento": "Atención integral de parto",
+          "valor_cop": 3360000
+        },
+        "992101": {
+          "procedimiento": "Hospitalización en medicina interna (estancia)",
+          "valor_cop": 1942500
+        },
+        "993101": {
+          "procedimiento": "Hospitalización en ortopedia (estancia)",
+          "valor_cop": 2257500
+        }
+      },
+      "EPS Bolívar Bienestar": {
+        "432001": {
+          "procedimiento": "Endoscopia digestiva alta",
+          "valor_cop": 1225000
+        },
+        "740101": {
+          "procedimiento": "Radiografía de tórax",
+          "valor_cop": 161700
+        },
+        "879101": {
+          "procedimiento": "Ecografía abdominal",
+          "valor_cop": 313600
+        },
+        "890201": {
+          "procedimiento": "Consulta de urgencias",
+          "valor_cop": 181300
+        },
+        "890301": {
+          "procedimiento": "Consulta externa especializada",
+          "valor_cop": 235200
+        },
+        "890701": {
+          "procedimiento": "Atención integral de parto",
+          "valor_cop": 3136000
+        },
+        "992101": {
+          "procedimiento": "Hospitalización en medicina interna (estancia)",
+          "valor_cop": 1813000
+        },
+        "993101": {
+          "procedimiento": "Hospitalización en ortopedia (estancia)",
+          "valor_cop": 2107000
+        }
+      },
+      "EPS Ciénaga Vida": {
+        "432001": {
+          "procedimiento": "Endoscopia digestiva alta",
+          "valor_cop": 1350000
+        },
+        "740101": {
+          "procedimiento": "Radiografía de tórax",
+          "valor_cop": 178200
+        },
+        "879101": {
+          "procedimiento": "Ecografía abdominal",
+          "valor_cop": 345600
+        },
+        "890201": {
+          "procedimiento": "Consulta de urgencias",
+          "valor_cop": 199800
+        },
+        "890301": {
+          "procedimiento": "Consulta externa especializada",
+          "valor_cop": 259200
+        },
+        "890701": {
+          "procedimiento": "Atención integral de parto",
+          "valor_cop": 3456000
+        },
+        "992101": {
+          "procedimiento": "Hospitalización en medicina interna (estancia)",
+          "valor_cop": 1998000
+        },
+        "993101": {
+          "procedimiento": "Hospitalización en ortopedia (estancia)",
+          "valor_cop": 2322000
+        }
+      },
+      "EPS Guajira Salud": {
+        "432001": {
+          "procedimiento": "Endoscopia digestiva alta",
+          "valor_cop": 1175000
+        },
+        "740101": {
+          "procedimiento": "Radiografía de tórax",
+          "valor_cop": 155100
+        },
+        "879101": {
+          "procedimiento": "Ecografía abdominal",
+          "valor_cop": 300800
+        },
+        "890201": {
+          "procedimiento": "Consulta de urgencias",
+          "valor_cop": 173900
+        },
+        "890301": {
+          "procedimiento": "Consulta externa especializada",
+          "valor_cop": 225600
+        },
+        "890701": {
+          "procedimiento": "Atención integral de parto",
+          "valor_cop": 3008000
+        },
+        "992101": {
+          "procedimiento": "Hospitalización en medicina interna (estancia)",
+          "valor_cop": 1739000
+        },
+        "993101": {
+          "procedimiento": "Hospitalización en ortopedia (estancia)",
+          "valor_cop": 2021000
+        }
+      },
+      "EPS Magdalena Previsión": {
+        "432001": {
+          "procedimiento": "Endoscopia digestiva alta",
+          "valor_cop": 1400000
+        },
+        "740101": {
+          "procedimiento": "Radiografía de tórax",
+          "valor_cop": 184800
+        },
+        "879101": {
+          "procedimiento": "Ecografía abdominal",
+          "valor_cop": 358400
+        },
+        "890201": {
+          "procedimiento": "Consulta de urgencias",
+          "valor_cop": 207200
+        },
+        "890301": {
+          "procedimiento": "Consulta externa especializada",
+          "valor_cop": 268800
+        },
+        "890701": {
+          "procedimiento": "Atención integral de parto",
+          "valor_cop": 3584000
+        },
+        "992101": {
+          "procedimiento": "Hospitalización en medicina interna (estancia)",
+          "valor_cop": 2072000
+        },
+        "993101": {
+          "procedimiento": "Hospitalización en ortopedia (estancia)",
+          "valor_cop": 2408000
+        }
+      },
+      "EPS Mar Caribe": {
+        "432001": {
+          "procedimiento": "Endoscopia digestiva alta",
+          "valor_cop": 1250000
+        },
+        "740101": {
+          "procedimiento": "Radiografía de tórax",
+          "valor_cop": 165000
+        },
+        "879101": {
+          "procedimiento": "Ecografía abdominal",
+          "valor_cop": 320000
+        },
+        "890201": {
+          "procedimiento": "Consulta de urgencias",
+          "valor_cop": 185000
+        },
+        "890301": {
+          "procedimiento": "Consulta externa especializada",
+          "valor_cop": 240000
+        },
+        "890701": {
+          "procedimiento": "Atención integral de parto",
+          "valor_cop": 3200000
+        },
+        "992101": {
+          "procedimiento": "Hospitalización en medicina interna (estancia)",
+          "valor_cop": 1850000
+        },
+        "993101": {
+          "procedimiento": "Hospitalización en ortopedia (estancia)",
+          "valor_cop": 2150000
+        }
+      }
+    }
+  },
+  "regla_tarifa_detectada": {
+    "filas": 48,
+    "campo_valor_tabla": "valor_cop",
+    "llaves": [
+      "eps",
+      "procedimiento"
+    ]
+  }
+}

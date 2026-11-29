@@ -1,0 +1,30 @@
+{
+  "modelo": "gemini-2.5-flash-lite",
+  "backend": "openai",
+  "metodo": "regresión lineal tokens_entrada = a + b·palabras sobre las llamadas reales del modelo pequeño",
+  "tokens_por_palabra_pendiente_b": 1.606,
+  "instrucciones_a": 623,
+  "r2": 0.9994,
+  "por_tipo": {
+    "corta": {
+      "historias": 118,
+      "palabras": 182430,
+      "tokens": 292954,
+      "tokens_por_palabra": 1.606,
+      "palabras_promedio": 1546
+    },
+    "hospitalizacion": {
+      "historias": 22,
+      "palabras": 111541,
+      "tokens": 179161,
+      "tokens_por_palabra": 1.606,
+      "palabras_promedio": 5070
+    }
+  },
+  "total": {
+    "historias": 140,
+    "palabras": 293971,
+    "tokens": 472115,
+    "tokens_por_palabra": 1.606
+  }
+}
