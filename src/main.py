@@ -162,10 +162,21 @@ def cmd_clasificar(a):
         previos = {}
     elif a.reusar_pequeno:
         # se reanuda: solo se saltan las ya clasificadas con los umbrales y el modelo grande actuales
-        actuales = [config.UMBRAL_BAJO, config.UMBRAL_ALTO, config.MODELO_GRANDE]
         palabras = {h["id"]: len(h["texto"].split()) for h in historias}
-        previos = {i: r for i, r in anteriores.items()
-                   if r.get("umbrales") == actuales and r["palabras"] == palabras.get(i) and not r["errores"]}
+
+        def vigente(i, r):
+            if r["errores"] or r["palabras"] != palabras.get(i) or r["palabras"] == 0:
+                return False
+            if r.get("umbrales"):
+                return r["umbrales"][:2] == [config.UMBRAL_BAJO, config.UMBRAL_ALTO]
+            # registros de versiones anteriores: válidos si su ruteo coincide con los umbrales actuales
+            if r["etapa"] == "pequeno_bajo":
+                return r["score_pequeno"] < config.UMBRAL_BAJO
+            if r["etapa"] == "grande":
+                return r["score_grande"] is not None and r["score_pequeno"] < config.UMBRAL_ALTO
+            return False
+
+        previos = {i: r for i, r in anteriores.items() if vigente(i, r)}
     else:
         previos = anteriores
     pendientes = [h for h in historias if h["id"] not in previos or previos[h["id"]]["errores"]]
