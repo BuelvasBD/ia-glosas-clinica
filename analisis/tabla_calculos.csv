@@ -1,0 +1,57 @@
+Cap.,Concepto,Valor,Unidad,Fórmula / origen
+0,Palabras/mes,63000000,palabras,12.000x1.500 + 3.000x15.000
+0,% palabras de hospitalización,71.4,%,45M/63M
+0,Capacidad auditores/día,720,hist/día,6 x 120
+0,Pico/día,1800.0,hist/día,15.000 x 60% / 5
+0,Pico vs capacidad,2.5,x,1.800/720
+0,Horas de lectura total/mes,4412,h,63M palabras / 238 ppm / 60
+0,Horas disponibles auditores,1056,h,6 x 22 x 8
+0,Auditores equivalentes para leer todo,25.1,auditores,6 x horas lectura / horas disponibles
+2,Tokens por llamada corta,3300.0,tokens,1.500 x 1.8 + 600
+2,Tokens por llamada hospitalización,27600.0,tokens,15.000 x 1.8 + 600
+2,Entrada modelo pequeño/mes,122400000.0,tokens,todas las historias
+2,Salida modelo pequeño/mes,600000,tokens,15.000 x 40
+2,Entrada modelo grande/mes,30600000.0,tokens,25% de las historias
+2,Salida modelo grande/mes,1350000.0,tokens,3.000x300 + 750x600
+2,Entrada total/mes,153000000.0,tokens,pequeño + grande
+2,Salida total/mes,1950000.0,tokens,pequeño + grande
+2,Entrada total/día promedio,5100000.0,tokens/día,/30
+2,Entrada total/día pico,18360000.0,tokens/día,x60%/5
+2,Factor pico/promedio,3.6,x,"(0,6/5)/(1/30)"
+2,Costo API pequeño (Haiku 5.5),12.54,USD/mes,"in x 0,10 + out x 0,50"
+2,Costo API grande (Sonnet 5.5),74.7,USD/mes,in x 2 + out x 10
+2,Costo API total,87.24,USD/mes,suma
+2,Costo API total,316759,COP/mes,x TRM 3630.89
+2,Costo API con Batch (-50 %),43.62,USD/mes,"x 0,5"
+2,AWS g6e.xlarge 24/7,1358.53,USD/mes,"1,861 x 730"
+2,Horas GPU requeridas (pequeño),5.7,h/mes,in / 6.000 tok/s
+2,Horas GPU requeridas (grande),5.7,h/mes,in / 1.500 tok/s
+2,Sensibilidad 1.5 tok/palabra: entrada,129375000.0,tokens,misma fórmula
+2,Sensibilidad 1.5 tok/palabra: costo API,75.9,USD/mes,misma fórmula
+2,Sensibilidad 2.1 tok/palabra: entrada,176625000.0,tokens,misma fórmula
+2,Sensibilidad 2.1 tok/palabra: costo API,98.58,USD/mes,misma fórmula
+3,Pesos 32B FP16,60.5,GiB,"32,5e9 x 2 B"
+3,Pesos 32B Q8,32.2,GiB,"32,5e9 x 8,5/8 B"
+3,Pesos 32B Q4,17.0,GiB,"32,5e9 x 4,5/8 B"
+3,KV por token 32B,262144,bytes,2x64x8x128x2
+3,KV 32B a 32.768 tok (FP16),8.0,GiB,
+3,KV 32B a 32.768 tok (FP8),4.0,GiB,
+3,Pesos 7B Q4,4.0,GiB,"7,6e9 x 4,5/8 B"
+3,KV 7B a 32.768 tok (FP16),1.75,GiB,2x28x4x128x2 x 32.768
+3,Total en una L40S,42.0,GiB,"17 + 4 + 2x3 + 2x4 + 4x1,75"
+4,Hardware OpenStack (2xL40S + plataforma),29940,USD,2x9.970 + 10.000
+4,Hardware OpenStack,108708847,COP,x TRM
+4,Inversión inicial,148708847,COP,hardware + implementación
+4,Costo mensual OpenStack,7619690,COP/mes,amort 36m + energía + soporte
+5,Glosa inicial/mes,1800000000.0,COP,18.000M x 10%
+5,Pérdida definitiva/mes,720000000.0,COP,18.000M x 4%
+5,Pérdida atacable/mes,540000000.0,COP,(45%+30%) x 720M
+5,Ahorro base,267840000,COP/mes,(324M x det CIE10 + 216M x det soporte) x 80%
+5,Ahorro neto base,260220310,COP/mes,ahorro - costo plataforma
+5,Payback base,0.57,meses,inversión / neto
+5,Retorno 12 meses base,2000,%,(12 x neto - inversión) / inversión
+5,Ahorro pesimista,133920000,COP/mes,(324M x det CIE10 + 216M x det soporte) x 80%
+5,Ahorro neto pesimista,126300310,COP/mes,ahorro - costo plataforma
+5,Payback pesimista,1.18,meses,inversión / neto
+5,Retorno 12 meses pesimista,919,%,(12 x neto - inversión) / inversión
+5,Punto de equilibrio (detección uniforme),1.76,%,costo / (atacable x 80%)

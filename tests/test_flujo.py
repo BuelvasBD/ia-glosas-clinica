@@ -1,0 +1,150 @@
+"""Pruebas sin red: reparto por umbrales, modelo grande solo en dudosas, fallas, tokens y regla de tarifa."""
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+
+import config  # noqa: E402
+from api_clinica import ErrorAPI, ClienteClinica, extraer_lista, imagenes_desde_json  # noqa: E402
+from clasificador import a_prediccion, clasificar, parsear_json, resumen_uso  # noqa: E402
+from historias import normalizar  # noqa: E402
+from tarifas import ReglaTarifa  # noqa: E402
+
+
+class BackendFalso:
+    """Devuelve scores preprogramados por id; registra qué modelo vio cada historia."""
+
+    def __init__(self, scores_pequeno, grande=None, falla_grande=False, falla_pequeno=False):
+        self.sp, self.gr = scores_pequeno, grande or {}
+        self.falla_grande, self.falla_pequeno = falla_grande, falla_pequeno
+        self.vistos = {config.MODELO_PEQUENO: [], config.MODELO_GRANDE: []}
+
+    def llamar(self, modelo, sistema, usuario, max_tokens):
+        hid = int(usuario.split("ID=")[1].split("\n")[0])
+        self.vistos[modelo].append(hid)
+        if modelo == config.MODELO_PEQUENO:
+            if self.falla_pequeno:
+                raise RuntimeError("timeout")
+            return json.dumps({"s": self.sp[hid], "c": "cie10"}), 1000, 20
+        if self.falla_grande:
+            raise RuntimeError("503")
+        riesgo, s = self.gr.get(hid, ("bajo", 0.2))
+        return json.dumps({"riesgo": riesgo, "s": s, "c": "soporte", "evidencia": "x"}), 3000, 150
+
+
+def historia(hid, extra=None):
+    h = {"id": hid, "tipo": "corta", "escaneada": False, "texto": f"ID={hid}\nPaciente con ...", "meta": {}}
+    h.update(extra or {})
+    return h
+
+
+def test_reparto_por_umbrales():
+    b = BackendFalso({1: 0.05, 2: 0.95, 3: 0.5})
+    r1, r2, r3 = (clasificar(historia(i), b) for i in (1, 2, 3))
+    assert r1["etapa"] == "pequeno_bajo" and a_prediccion(r1)["riesgo"] == "bajo"
+    assert r2["etapa"] == "pequeno_alto" and a_prediccion(r2)["riesgo"] == "revisar"
+    assert r3["etapa"] == "grande"
+
+
+def test_limites_exactos_de_umbral():
+    b = BackendFalso({1: config.UMBRAL_BAJO, 2: config.UMBRAL_ALTO})
+    assert clasificar(historia(1), b)["etapa"] == "grande"        # 0,15 ya es dudosa
+    assert clasificar(historia(2), b)["etapa"] == "pequeno_alto"  # 0,85 va directo a revisar
+
+
+def test_grande_solo_ve_dudosas():
+    scores = {i: s for i, s in enumerate([0.01, 0.1, 0.3, 0.6, 0.9, 0.99, 0.5])}
+    b = BackendFalso(scores)
+    for i in scores:
+        clasificar(historia(i), b)
+    assert sorted(b.vistos[config.MODELO_PEQUENO]) == sorted(scores)
+    assert sorted(b.vistos[config.MODELO_GRANDE]) == [2, 3, 6]
+
+
+def test_grande_confirma_o_descarta():
+    b = BackendFalso({1: 0.5, 2: 0.5}, grande={1: ("revisar", 0.3), 2: ("bajo", 0.7)})
+    p1 = a_prediccion(clasificar(historia(1), b))
+    p2 = a_prediccion(clasificar(historia(2), b))
+    assert p1["riesgo"] == "revisar" and p1["causa"] == "falta_soporte"   # s se corrige a >= 0,5
+    assert p2["riesgo"] == "bajo" and p2["causa"] is None                 # s se corrige a < 0,5
+
+
+def test_falla_del_grande_nunca_aprueba():
+    b = BackendFalso({1: 0.5}, falla_grande=True)
+    r = clasificar(historia(1), b)
+    assert r["etapa"] == "grande_fallo"
+    assert a_prediccion(r)["riesgo"] == "revisar"
+    assert a_prediccion(r, corte=0.99)["riesgo"] == "revisar"
+
+
+def test_falla_del_pequeno_pasa_al_grande():
+    b = BackendFalso({1: 0.01}, falla_pequeno=True)
+    r = clasificar(historia(1), b)
+    assert r["etapa"] == "grande" and 1 in b.vistos[config.MODELO_GRANDE]
+
+
+def test_contabilidad_de_tokens():
+    b = BackendFalso({1: 0.05, 2: 0.5})
+    r1 = clasificar(historia(1), b)
+    r2 = clasificar(historia(2, {"tokens_ocr": [500, 400]}), b)
+    p1, p2 = a_prediccion(r1), a_prediccion(r2)
+    assert (p1["tokens_entrada"], p1["tokens_salida"]) == (1000, 20)
+    assert (p2["tokens_entrada"], p2["tokens_salida"]) == (1000 + 3000 + 500, 20 + 150 + 400)
+    uso = resumen_uso([r1, r2])
+    assert uso["pequeno"] == {"llamadas": 2, "tokens_entrada": 2000, "tokens_salida": 40}
+    assert uso["grande"] == {"llamadas": 1, "tokens_entrada": 3000, "tokens_salida": 150}
+    assert uso["total"]["tokens_entrada"] == 5500
+
+
+def test_formato_de_prediccion_api():
+    p = a_prediccion(clasificar(historia(7), BackendFalso({7: 0.97})))
+    assert set(p) == {"id", "riesgo", "causa", "confianza", "modelo", "tokens_entrada", "tokens_salida"}
+    assert p["riesgo"] in ("bajo", "revisar")
+    assert p["causa"] in (None, "cie10_no_coincide", "falta_soporte", "tarifa_contrato")
+    assert 0 <= p["confianza"] <= 1
+
+
+def test_envio_exige_300():
+    with pytest.raises(ErrorAPI):
+        ClienteClinica(token="x").enviar_priorizacion([{"id": 1, "riesgo": "bajo"}])
+
+
+def test_regla_tarifa_detecta_sobrecobro():
+    regla = ReglaTarifa([{"eps": "EPS1", "codigo": "890201", "valor": 50000},
+                         {"eps": "EPS2", "codigo": "890201", "valor": 45000}])
+    h_ok = historia(1, {"meta": {"eps": "EPS1", "codigo": "890201", "valor_facturado": 50000}})
+    h_mal = historia(2, {"meta": {"eps": "EPS2", "codigo": "890201", "valor_facturado": 50000}})
+    assert regla.evaluar(h_ok)["aplica"] is False
+    assert regla.evaluar(h_mal)["aplica"] is True
+    reg = clasificar(h_mal, BackendFalso({2: 0.05}))
+    reg["tarifa"] = regla.evaluar(h_mal)
+    p = a_prediccion(reg)
+    assert p["riesgo"] == "revisar" and p["causa"] == "tarifa_contrato"
+
+
+def test_regla_tarifa_valor_en_texto_formato_colombiano():
+    regla = ReglaTarifa({"items": [{"codigo": "C1", "tarifa": 100000}]})
+    h = historia(1, {"meta": {"codigo": "C1"}, "texto": "ID=1\nValor facturado: $ 120.000"})
+    assert regla.evaluar(h)["desviacion"] == pytest.approx(0.2)
+
+
+def test_normalizacion_y_listas():
+    h = normalizar({"id": "5", "tipo": "hospitalizacion", "escaneada": True, "texto": "abc", "eps": "X"})
+    assert h["id"] == 5 and h["escaneada"] and h["texto"] == "abc" and h["meta"]["eps"] == "X"
+    assert extraer_lista({"total": 2, "items": [{"id": 1}, {"id": 2}]}) == [{"id": 1}, {"id": 2}]
+    assert extraer_lista([{"id": 1}]) == [{"id": 1}]
+
+
+def test_imagen_en_base64():
+    import base64
+    png = b"\x89PNG\r\n\x1a\n" + b"0" * 600
+    assert imagenes_desde_json({"imagen": "data:image/png;base64," + base64.b64encode(png).decode()}) == [png]
+
+
+def test_parsear_json_tolerante():
+    assert parsear_json('Respuesta: {"s": 1.7, "c": "cie10"}')["s"] == 1.0
+    with pytest.raises(ValueError):
+        parsear_json("sin json")
