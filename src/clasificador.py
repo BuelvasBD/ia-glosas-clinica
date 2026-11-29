@@ -26,7 +26,7 @@ SISTEMA = """Eres auditor de cuentas médicas de una clínica colombiana. Tu tra
 antes de facturarla a la EPS y estimar el riesgo de glosa. No facturas ni decides: un auditor humano firma.
 
 Causas de glosa que debes buscar en el texto:
-1. cie10: el código CIE-10 registrado no corresponde al diagnóstico descrito (otra enfermedad, otro sistema, \
+1. cie10: el código CIE-10 FACTURADO (campo cie10_facturado de los datos administrativos) no corresponde al diagnóstico descrito (otra enfermedad, otro sistema, \
 lateralidad o especificidad incorrecta, código de síntoma cuando hay diagnóstico confirmado, o código ausente).
 2. soporte: se factura o menciona un servicio sin su soporte documental: procedimiento sin nota operatoria o \
 descripción quirúrgica, laboratorio o imagen sin resultado/lectura, medicamento sin orden médica, estancia sin \
@@ -134,7 +134,10 @@ def causa_api(c):
 
 def mensaje_usuario(historia, instr):
     meta = {k: v for k, v in historia.get("meta", {}).items() if not isinstance(v, (list, dict)) or len(str(v)) < 400}
-    return (f"Datos administrativos: {json.dumps(meta, ensure_ascii=False)}\n\n"
+    cie = meta.get("cie10_facturado")
+    linea_cie = (f"CIE-10 FACTURADO: {cie} -> verifica que corresponda al diagnóstico descrito en la historia.\n"
+                 if cie else "")
+    return (f"Datos administrativos: {json.dumps(meta, ensure_ascii=False)}\n{linea_cie}\n"
             f"HISTORIA CLÍNICA:\n{historia['texto']}\n\n{instr}")
 
 

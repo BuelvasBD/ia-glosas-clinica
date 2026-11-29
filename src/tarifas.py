@@ -43,12 +43,31 @@ def _num(v):
 
 
 def _campo_valor(d, preferido=None):
+    """Campo con el valor en dinero. Prioridad: valor_* > tarifa/precio > facturado/total. Nunca códigos (cie10)."""
     if preferido and preferido in d:
         return preferido
-    for k, v in d.items():
-        if any(p in k.lower() for p in PALABRAS_VALOR) and _num(v) is not None:
-            return k
+    for palabra in PALABRAS_VALOR:
+        for k, v in d.items():
+            kl = k.lower()
+            if palabra in kl and "cie" not in kl and "codigo" not in kl and _num(v) is not None \
+                    and not isinstance(v, str) or (palabra in kl and isinstance(v, str) and "cie" not in kl
+                                                   and re.fullmatch(r"[\$\s\d\.,]+", v or "")):
+                return k
     return None
+
+
+def _anidadas(nodo, ruta, salida):
+    """Recorre {"eps": {EPS: {codigo: {"valor_cop": v}}}} y produce filas planas."""
+    if isinstance(nodo, dict):
+        campo = _campo_valor({k: v for k, v in nodo.items() if not isinstance(v, (dict, list))})
+        if campo and len(ruta) >= 1:
+            fila = dict(zip(("eps", "procedimiento", "nivel3"), ruta))
+            fila["valor_cop"] = nodo[campo]
+            salida.append(fila)
+            return
+        for k, v in nodo.items():
+            if isinstance(v, dict):
+                _anidadas(v, ruta + [k], salida)
 
 
 def tabla(resp):
@@ -56,6 +75,11 @@ def tabla(resp):
     filas = extraer_lista(resp)
     if filas:
         return filas
+    if isinstance(resp, dict) and isinstance(resp.get("eps"), dict):  # formato real de la API
+        planas = []
+        _anidadas(resp["eps"], [], planas)
+        if planas:
+            return planas
     if isinstance(resp, dict):  # {"EPS1": {"CUPS1": 100}} o {"codigo": valor}
         planas = []
         for k, v in resp.items():

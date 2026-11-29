@@ -148,3 +148,30 @@ def test_parsear_json_tolerante():
     assert parsear_json('Respuesta: {"s": 1.7, "c": "cie10"}')["s"] == 1.0
     with pytest.raises(ValueError):
         parsear_json("sin json")
+
+
+def test_tarifas_formato_real_api():
+    resp = {"moneda": "COP", "vigencia": "2026-10", "eps": {
+        "EPS Mar Caribe": {"890201": {"procedimiento": "Consulta de urgencias", "valor_cop": 185000}},
+        "EPS Guajira Salud": {"890201": {"procedimiento": "Consulta de urgencias", "valor_cop": 173900}}}}
+    regla = ReglaTarifa(resp)
+    assert regla.descripcion()["filas"] == 2
+    base = {"tipo": "corta", "cie10_facturado": "J18.9", "procedimiento": "890201", "escaneada": False}
+    ok = normalizar({"id": 1, "eps": "EPS Mar Caribe", "valor_cop": 185000, "texto": "x", **base})
+    mal = normalizar({"id": 2, "eps": "EPS Guajira Salud", "valor_cop": 185000, "texto": "x", **base})
+    assert regla.evaluar(ok)["aplica"] is False
+    r = regla.evaluar(mal)
+    assert r["aplica"] is True and r["tarifa"] == 173900
+
+
+def test_escaneada_no_toma_la_nota_como_texto():
+    h = normalizar({"id": 1, "escaneada": True, "texto": None, "url_imagen": "/x",
+                    "nota": "Historia escaneada: descarga la imagen y aplica OCR antes de clasificar.",
+                    "cie10_facturado": "J18.9"})
+    assert h["texto"] == "" and "nota" not in h["meta"] and h["meta"]["cie10_facturado"] == "J18.9"
+
+
+def test_valor_no_confunde_cie10_facturado():
+    from tarifas import _campo_valor
+    assert _campo_valor({"cie10_facturado": "J18.9", "procedimiento": "890201", "valor_cop": 185000}) == "valor_cop"
+    assert _campo_valor({"cie10_facturado": "J18.9"}) is None

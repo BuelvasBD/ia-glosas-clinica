@@ -5,7 +5,8 @@ así que se buscan los nombres de campo más probables. `python src/main.py expl
 muestra la estructura real para confirmarlo.
 """
 CLAVES_ID = ("id", "historia_id", "id_historia")
-CLAVES_TEXTO = ("texto", "contenido", "historia", "nota", "cuerpo", "text", "texto_historia", "descripcion")
+CLAVES_TEXTO = ("texto", "contenido", "historia", "cuerpo", "text", "texto_historia")
+CLAVES_IGNORAR = ("nota", "url_imagen")  # avisos de la API, no son contenido clínico
 CLAVES_TIPO = ("tipo", "tipo_atencion", "servicio_tipo")
 CLAVES_ESCANEADA = ("escaneada", "es_escaneada", "scanned", "requiere_ocr")
 
@@ -26,7 +27,7 @@ def texto_de(d):
         return "\n".join(str(x) for x in t)
     if isinstance(t, dict):
         return "\n".join(f"{k}: {v}" for k, v in t.items())
-    largos = [v for v in d.values() if isinstance(v, str)]
+    largos = [v for k, v in d.items() if isinstance(v, str) and k not in CLAVES_IGNORAR]
     largos.sort(key=len, reverse=True)
     return largos[0] if largos and len(largos[0]) > 200 else ""
 
@@ -35,7 +36,8 @@ def normalizar(d):
     hid = _primera(d, CLAVES_ID)
     texto = texto_de(d)
     escaneada = _primera(d, CLAVES_ESCANEADA, False)
-    meta = {k: v for k, v in d.items() if not (isinstance(v, str) and v == texto) and k not in CLAVES_TEXTO}
+    meta = {k: v for k, v in d.items()
+            if not (isinstance(v, str) and v == texto) and k not in CLAVES_TEXTO and k not in CLAVES_IGNORAR}
     return {
         "id": int(hid),
         "tipo": _primera(d, CLAVES_TIPO, "desconocido"),
