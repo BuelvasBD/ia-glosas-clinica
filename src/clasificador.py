@@ -234,6 +234,7 @@ def decidir(reg, corte=None):
 def a_prediccion(reg, corte=None):
     riesgo, causa = decidir(reg, corte)
     t = reg["tokens"]
+    sop = (reg.get("soporte") or {}).get("tokens", [0, 0])
     conf = reg["score_final"] if riesgo == "revisar" else 1 - reg["score_final"]
     return {
         "id": reg["id"],
@@ -241,8 +242,8 @@ def a_prediccion(reg, corte=None):
         "causa": causa,
         "confianza": round(min(1.0, max(0.0, conf)), 3),
         "modelo": "+".join(dict.fromkeys(reg["modelos"])) or "regla",
-        "tokens_entrada": int(t["pequeno"][0] + t["grande"][0] + t["ocr"][0]),
-        "tokens_salida": int(t["pequeno"][1] + t["grande"][1] + t["ocr"][1]),
+        "tokens_entrada": int(t["pequeno"][0] + t["grande"][0] + t["ocr"][0] + sop[0]),
+        "tokens_salida": int(t["pequeno"][1] + t["grande"][1] + t["ocr"][1] + sop[1]),
     }
 
 
@@ -255,6 +256,8 @@ def resumen_uso(registros):
                 etapas[destino][0] += 1
                 etapas[destino][1] += ti
                 etapas[destino][2] += to
+    sop = [r["soporte"]["tokens"] for r in registros if (r.get("soporte") or {}).get("tokens")]
+    etapas["verificacion_soporte"] = [len(sop), sum(x[0] for x in sop), sum(x[1] for x in sop)]
     out = {k: {"llamadas": v[0], "tokens_entrada": v[1], "tokens_salida": v[2]} for k, v in etapas.items()}
     out["total"] = {"tokens_entrada": sum(v[1] for v in etapas.values()),
                     "tokens_salida": sum(v[2] for v in etapas.values())}
@@ -288,3 +291,46 @@ def predicciones_top(regs, n):
             p["causa"] = r.get("causa_grande") or r.get("causa_pequeno")
         preds.append(p)
     return preds
+
+
+def predicciones_por_causa(regs, causas):
+    """«revisar» = regla de tarifa (siempre) + historias cuya causa probable está en `causas`
+    (p. ej. {"cie10_no_coincide", "soporte_verificado"}). El resto, «bajo»."""
+    preds = []
+    for r in regs:
+        p = a_prediccion(r, corte=2)
+        tarifa = (r.get("tarifa") or {}).get("aplica")
+        cie = "cie10_no_coincide" in causas and r.get("causa") == "cie10_no_coincide"
+        sop = "soporte_verificado" in causas and (r.get("soporte") or {}).get("falta") is True
+        if tarifa or cie or sop:
+            p["riesgo"] = "revisar"
+            p["causa"] = "tarifa_contrato" if tarifa else ("cie10_no_coincide" if cie else "falta_soporte")
+            p["confianza"] = 0.9
+        else:
+            p["riesgo"], p["causa"] = "bajo", None
+        preds.append(p)
+    return preds
+
+
+INSTR_SOPORTE = """PROCEDIMIENTO FACTURADO: {codigo} - {nombre} (atención: {tipo}).
+Pregunta única: ¿falta en esta historia el soporte documental que respalda ESE cobro? Soporte esperado según el caso:
+registro de la atención con firma del profesional; si es examen, su resultado o informe; si es procedimiento, su
+descripción; si es parto, nota del parto; si es hospitalización, evoluciones y epicrisis/egreso.
+Marca falta=true SOLO si la ausencia es clara (la historia lo menciona como pendiente, no realizado, sin informe,
+sin firma, o simplemente no aparece ningún soporte del procedimiento facturado). Si hay soporte razonable, false.
+Responde SOLO JSON: {{"falta": true | false, "que_falta": "<breve>", "evidencia": "<cita breve>"}}"""
+
+
+def verificar_soporte(historia, backend, nombres_proc, modelo, max_tokens):
+    meta = historia.get("meta", {})
+    codigo = str(meta.get("procedimiento", ""))
+    instr = INSTR_SOPORTE.format(codigo=codigo, nombre=nombres_proc.get(codigo, "desconocido"),
+                                 tipo=historia.get("tipo"))
+    txt, ti, to = backend.llamar(modelo, SISTEMA, mensaje_usuario(historia, instr), max_tokens)
+    m = re.search(r"\{.*\}", txt, re.S)
+    d = json.loads(m.group(0)) if m else {}
+    falta = d.get("falta")
+    if isinstance(falta, str):
+        falta = falta.strip().lower() in ("true", "si", "sí", "1")
+    return {"falta": bool(falta), "que_falta": str(d.get("que_falta", ""))[:200],
+            "evidencia": str(d.get("evidencia", ""))[:300], "modelo": modelo, "tokens": [ti, to]}

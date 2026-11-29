@@ -12,6 +12,7 @@ Uso:
 import argparse
 import datetime as dt
 import json
+import os
 import sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
@@ -227,7 +228,11 @@ def cmd_enviar(a):
     if len(regs) != config.TOTAL_HISTORIAS:
         sys.exit(f"Hay {len(regs)} predicciones; la API exige {config.TOTAL_HISTORIAS} juntas.")
     corte = config.CORTE_FINAL if a.corte is None else a.corte
-    if a.top:
+    if a.causas:
+        from clasificador import predicciones_por_causa
+        preds = predicciones_por_causa(regs, set(a.causas.split(",")))
+        corte = f"causas {a.causas} + tarifa"
+    elif a.top:
         from clasificador import predicciones_top
         preds = predicciones_top(regs, a.top)
         corte = f"top {a.top}"
@@ -311,9 +316,56 @@ def cmd_diagnostico(a):
     print("score_pequeno:", dict(sorted(Counter(round(r["score_pequeno"], 1) for r in regs).items())))
     print("etapas:", dict(Counter(r["etapa"] for r in regs)))
     print("causas (todas):", dict(Counter(r.get("causa") for r in regs)))
+    cie = sum(1 for r in regs if r.get("causa") == "cie10_no_coincide")
+    sop = [r["soporte"]["falta"] for r in regs if (r.get("soporte") or {}).get("modelo")]
+    print(f"Envío por causas -> tarifa {len(tar)} + cie10 {cie}; soporte verificado: {len(sop)} revisadas, "
+          f"{sum(sop)} con faltante")
     orden = sorted(regs, key=prioridad, reverse=True)
     for n in (25, 30, 35, 40, 45, 50, 60):
         print(f"top {n}: prioridad mínima {prioridad(orden[n - 1])}")
+
+
+def cmd_soporte(a):
+    """Paso focalizado: ¿falta el soporte del procedimiento facturado? Solo para historias que el flujo marcó
+    con causa «falta_soporte» (y no por tarifa ni CIE-10). Reanudable."""
+    from clasificador import crear_backend, resumen_uso, verificar_soporte
+    regs = leer_json(config.ARCHIVO_PREDICCIONES)
+    hist = {h["id"]: h for h in leer_json(config.ARCHIVO_HISTORIAS)}
+    tar = leer_json(config.ARCHIVO_TARIFAS, {})
+    nombres = {}
+    for _eps, procs in (tar.get("eps") or {}).items():
+        for cod, info in procs.items():
+            if isinstance(info, dict):
+                nombres[str(cod)] = info.get("procedimiento", "")
+    modelo = os.getenv("MODELO_SOPORTE") or config.MODELO_GRANDE
+    objetivo = [r for r in regs if r.get("causa") == "falta_soporte" and r.get("score_final", 0) >= config.CORTE_FINAL
+                and not (r.get("tarifa") or {}).get("aplica") and not (r.get("soporte") or {}).get("modelo")]
+    if a.todas:
+        objetivo = [r for r in regs if not (r.get("soporte") or {}).get("modelo")
+                    and not (r.get("tarifa") or {}).get("aplica") and r.get("causa") != "cie10_no_coincide"]
+    print(f"Verificando soporte en {len(objetivo)} historias con {modelo}")
+    b = crear_backend()
+    por_id = {r["id"]: r for r in regs}
+
+    def uno(r):
+        try:
+            return r["id"], verificar_soporte(hist[r["id"]], b, nombres, modelo, config.MAX_TOKENS_GRANDE)
+        except Exception as e:
+            return r["id"], {"error": str(e)[:200]}
+
+    with ThreadPoolExecutor(max_workers=config.HILOS) as ex:
+        for i, (hid, res) in enumerate(ex.map(uno, objetivo), 1):
+            if "error" not in res:
+                por_id[hid]["soporte"] = res
+            else:
+                print(f"  [{hid}] {res['error']}")
+            if i % 10 == 0:
+                guardar_json(config.ARCHIVO_PREDICCIONES, regs)
+                print(f"  {i}/{len(objetivo)}", flush=True)
+    guardar_json(config.ARCHIVO_PREDICCIONES, regs)
+    guardar_json(config.ARCHIVO_USO, resumen_uso(regs))
+    n = sum(1 for r in regs if (r.get("soporte") or {}).get("falta") is True)
+    print(f"Con soporte faltante confirmado: {n}")
 
 
 def cmd_todo(a):
@@ -342,10 +394,13 @@ def main(argv=None):
     e.add_argument("--simular", action="store_true")
     e.add_argument("--si", action="store_true")
     e.add_argument("--top", type=int, help="marca «revisar» solo las N historias de mayor riesgo")
+    e.add_argument("--causas", help="p. ej. cie10_no_coincide,soporte_verificado (la regla de tarifa siempre entra)")
     sub.add_parser("mejor")
     sub.add_parser("modelos", help="lista los modelos del proveedor (backend openai)")
     sub.add_parser("probar", help="una llamada de prueba a cada modelo")
     sub.add_parser("diagnostico", help="distribución de scores y regla de tarifa")
+    so = sub.add_parser("soporte", help="verificación focalizada de soporte documental (reanudable)")
+    so.add_argument("--todas", action="store_true", help="verificar todas (salvo tarifa y CIE-10)")
     t = sub.add_parser("todo")
     t.add_argument("--rehacer", action="store_true")
     t.add_argument("--limite", type=int)
@@ -356,7 +411,7 @@ def main(argv=None):
     a = p.parse_args(argv)
     {"registrar": cmd_registrar, "explorar": cmd_explorar, "descargar": cmd_descargar,
      "clasificar": cmd_clasificar, "enviar": cmd_enviar, "mejor": cmd_mejor, "todo": cmd_todo,
-     "modelos": cmd_modelos, "probar": cmd_probar, "diagnostico": cmd_diagnostico}[a.cmd](a)
+     "modelos": cmd_modelos, "probar": cmd_probar, "diagnostico": cmd_diagnostico, "soporte": cmd_soporte}[a.cmd](a)
 
 
 if __name__ == "__main__":

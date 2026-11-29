@@ -215,3 +215,19 @@ def test_top_n_marca_solo_las_mas_riesgosas():
     preds = {p["id"]: p for p in predicciones_top(regs, 2)}
     assert [i for i, p in preds.items() if p["riesgo"] == "revisar"] == [3, 5]
     assert preds[3]["causa"] == "tarifa_contrato" and len(preds) == 5
+
+
+def test_envio_por_causas_y_soporte():
+    from clasificador import predicciones_por_causa
+    b = BackendFalso({1: 0.95, 2: 0.95, 3: 0.95, 4: 0.05})
+    regs = [clasificar(historia(i), b) for i in range(1, 5)]
+    regs[0]["causa"] = "cie10_no_coincide"
+    regs[1]["causa"] = "falta_soporte"; regs[1]["soporte"] = {"falta": True, "tokens": [100, 10], "modelo": "m"}
+    regs[2]["causa"] = "falta_soporte"; regs[2]["soporte"] = {"falta": False, "tokens": [100, 10], "modelo": "m"}
+    regs[3]["tarifa"] = {"aplica": True}
+    p = {x["id"]: x for x in predicciones_por_causa(regs, {"cie10_no_coincide", "soporte_verificado"})}
+    assert [p[i]["riesgo"] for i in (1, 2, 3, 4)] == ["revisar", "revisar", "bajo", "revisar"]
+    assert [p[i]["causa"] for i in (1, 2, 4)] == ["cie10_no_coincide", "falta_soporte", "tarifa_contrato"]
+    assert p[2]["tokens_entrada"] == regs[1]["tokens"]["pequeno"][0] + regs[1]["tokens"]["grande"][0] + 100
+    solo = {x["id"]: x["riesgo"] for x in predicciones_por_causa(regs, {"cie10_no_coincide"})}
+    assert solo == {1: "revisar", 2: "bajo", 3: "bajo", 4: "revisar"}
