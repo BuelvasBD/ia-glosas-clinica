@@ -248,6 +248,24 @@ def cmd_mejor(a):
     guardar_json(config.DIR_RESULTADOS / "mejor_envio.json", mejor)
 
 
+def cmd_modelos(a):
+    from clasificador import BackendOpenAI
+    if config.LLM_BACKEND not in ("openai", "vllm"):
+        sys.exit("Este comando es para LLM_BACKEND=openai (Gemini, Groq, Ollama, vLLM).")
+    for m in BackendOpenAI().modelos():
+        print(m)
+
+
+def cmd_probar(a):
+    """Una llamada mínima a cada modelo para confirmar clave, nombre de modelo y formato JSON."""
+    from clasificador import INSTR_PEQUENO, SISTEMA, crear_backend, parsear_json
+    b = crear_backend()
+    for modelo, mt in ((config.MODELO_PEQUENO, config.MAX_TOKENS_PEQUENO), (config.MODELO_GRANDE, config.MAX_TOKENS_GRANDE)):
+        txt, ti, to = b.llamar(modelo, SISTEMA, "HISTORIA CLÍNICA:\nPaciente con neumonía. CIE-10 registrado: "
+                                                "K35.8 (apendicitis).\n\n" + INSTR_PEQUENO, mt)
+        print(f"{modelo}: {txt.strip()[:200]!r} | tokens {ti}/{to} | JSON -> {parsear_json(txt)}")
+
+
 def cmd_todo(a):
     cmd_descargar(a)
     cmd_clasificar(a)
@@ -272,6 +290,8 @@ def main(argv=None):
     e.add_argument("--simular", action="store_true")
     e.add_argument("--si", action="store_true")
     sub.add_parser("mejor")
+    sub.add_parser("modelos", help="lista los modelos del proveedor (backend openai)")
+    sub.add_parser("probar", help="una llamada de prueba a cada modelo")
     t = sub.add_parser("todo")
     t.add_argument("--rehacer", action="store_true")
     t.add_argument("--limite", type=int)
@@ -280,7 +300,8 @@ def main(argv=None):
     t.add_argument("--si", action="store_true")
     a = p.parse_args(argv)
     {"registrar": cmd_registrar, "explorar": cmd_explorar, "descargar": cmd_descargar,
-     "clasificar": cmd_clasificar, "enviar": cmd_enviar, "mejor": cmd_mejor, "todo": cmd_todo}[a.cmd](a)
+     "clasificar": cmd_clasificar, "enviar": cmd_enviar, "mejor": cmd_mejor, "todo": cmd_todo,
+     "modelos": cmd_modelos, "probar": cmd_probar}[a.cmd](a)
 
 
 if __name__ == "__main__":

@@ -35,13 +35,14 @@ Historia ──► [1] OCR (solo escaneadas, Tesseract spa) ──► [2] Modelo
 
 El backend de modelos es **intercambiable**: en el prototipo se usa la API comercial porque las historias son
 ficticias; en producción (Cap. 4) el mismo código apunta a vLLM con Qwen2.5-7B/32B dentro de la clínica
-(`LLM_BACKEND=vllm`, `VLLM_URL=http://<vm-gpu>:8000/v1`).
+(`LLM_BACKEND=openai`, `LLM_URL=http://<vm-gpu>:8000/v1`). Con `LLM_BACKEND=openai` sirve cualquier proveedor
+compatible con OpenAI: Gemini (capa gratuita), Groq, Ollama o vLLM.
 
 ## Estructura
 
 ```
 src/
-  main.py           CLI: registrar · explorar · descargar · clasificar · enviar · mejor · todo
+  main.py           CLI: registrar · explorar · descargar · clasificar · enviar · mejor · modelos · probar · todo
   api_clinica.py    cliente HTTP (Bearer token, paginación, imágenes, tarifas, priorización)
   historias.py      normaliza la respuesta de la API a {id, tipo, escaneada, texto, meta}
   ocr.py            Tesseract spa + respaldo multimodal
@@ -72,12 +73,26 @@ python -m pytest -q                                    # pruebas sin red
 python src/main.py registrar     # ⚠️ UNA sola vez por pareja (ver abajo)
 python src/main.py explorar      # confirma la estructura real de la API (no gasta tokens de IA)
 python src/main.py descargar     # 300 historias + tarifas + OCR
-python src/medir_tokens.py       # tokens/palabra medidos → resultados/medicion_tokens.json
 python src/main.py clasificar    # guarda resultados/predicciones.json y uso_tokens.json
+python src/medir_tokens.py       # tokens/palabra medidos → resultados/medicion_tokens.json
 python src/main.py enviar --simular   # revisa el JSON sin enviar
 python src/main.py enviar        # envío real (máx. 20 al día)
 python src/main.py mejor         # datos del mejor envío para el informe
 ```
+
+### Sin saldo: Gemini gratis
+
+1. Crea una clave gratis en https://aistudio.google.com/apikey.
+2. En `.env` usa la **Opción 2** de `.env.example` (`LLM_BACKEND=openai`, `LLM_URL`, `LLM_API_KEY`).
+3. `python src/main.py modelos` lista los modelos disponibles; pon uno *flash-lite* o *flash* como pequeño y uno
+   *flash* o *pro* como grande (sin el prefijo `models/`).
+4. `python src/main.py probar` hace una llamada de prueba a cada modelo antes de gastar cuota.
+5. Sigue el flujo normal. `PAUSA_ENTRE_LLAMADAS` mantiene el ritmo dentro del límite gratuito; si aparecen
+   errores 429 el programa espera y reintenta solo. `medir_tokens.py` usa entonces el método de regresión sobre
+   los tokens reales devueltos por el modelo.
+
+La capa gratuita puede usar los datos enviados para mejorar los productos de Google: se acepta **solo** porque las
+300 historias son ficticias (observación O5); con historias reales no se haría.
 
 ### ⚠️ Reglas de la API
 

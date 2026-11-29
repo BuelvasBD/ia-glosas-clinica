@@ -62,28 +62,59 @@ class BackendAnthropic:
         return texto, r.usage.input_tokens, r.usage.output_tokens
 
 
-class BackendVLLM:
-    """Servidor local con API compatible con OpenAI (vLLM). Ruta de producción (Cap. 4)."""
-    nombre = "vllm"
+class BackendOpenAI:
+    """Cualquier API compatible con OpenAI: Gemini (capa gratuita), Groq, Ollama o vLLM local (Cap. 4)."""
+    nombre = "openai"
 
-    def __init__(self, url=None):
+    def __init__(self, url=None, api_key=None):
+        import threading
+
         import requests
-        self.url = (url or config.VLLM_URL).rstrip("/")
+        self.url = (url or config.LLM_URL).rstrip("/")
         self.s = requests.Session()
+        clave = api_key if api_key is not None else config.LLM_API_KEY
+        if clave:
+            self.s.headers["Authorization"] = f"Bearer {clave}"
+        self._candado = threading.Lock()
+
+    def _post(self, cuerpo):
+        import time
+        espera = 5
+        for intento in range(8):
+            if config.PAUSA_ENTRE_LLAMADAS:
+                with self._candado:  # ritmo fijo para no pasar el límite por minuto de la capa gratuita
+                    time.sleep(config.PAUSA_ENTRE_LLAMADAS)
+            r = self.s.post(f"{self.url}/chat/completions", timeout=600, json=cuerpo)
+            if r.status_code in (429, 500, 502, 503, 504) and intento < 7:
+                ra = r.headers.get("retry-after")
+                time.sleep(float(ra) if ra and ra.replace(".", "").isdigit() else espera)
+                espera = min(espera * 2, 60)
+                continue
+            if r.status_code >= 400:
+                raise RuntimeError(f"{r.status_code}: {r.text[:300]}")
+            return r.json()
 
     def llamar(self, modelo, sistema, usuario, max_tokens):
-        r = self.s.post(f"{self.url}/chat/completions", timeout=600, json={
+        d = self._post({
             "model": modelo, "max_tokens": max_tokens, "temperature": 0,
             "messages": [{"role": "system", "content": sistema}, {"role": "user", "content": usuario}],
         })
+        texto = d["choices"][0]["message"].get("content") or ""
+        uso = d.get("usage") or {}
+        return texto, uso.get("prompt_tokens", 0), uso.get("completion_tokens", 0)
+
+    def modelos(self):
+        r = self.s.get(f"{self.url}/models", timeout=60)
         r.raise_for_status()
-        d = r.json()
-        return d["choices"][0]["message"]["content"], d["usage"]["prompt_tokens"], d["usage"]["completion_tokens"]
+        return sorted(m.get("id", "") for m in r.json().get("data", []))
+
+
+BackendVLLM = BackendOpenAI  # nombre anterior
 
 
 def crear_backend(nombre=None):
     nombre = nombre or config.LLM_BACKEND
-    return BackendVLLM() if nombre == "vllm" else BackendAnthropic()
+    return BackendOpenAI() if nombre in ("openai", "vllm") else BackendAnthropic()
 
 
 # --- utilidades -----------------------------------------------------------

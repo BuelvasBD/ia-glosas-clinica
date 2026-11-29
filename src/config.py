@@ -35,10 +35,15 @@ EQUIPO_INTEGRANTES = [
 ]
 
 # --- Modelos (backend intercambiable: API comercial o servidor local vLLM) ---
-LLM_BACKEND = os.getenv("LLM_BACKEND", "anthropic")          # anthropic | vllm
+# anthropic: API de Anthropic (Claude).
+# openai:    cualquier API compatible con OpenAI: Gemini (capa gratuita), Groq, Ollama local o
+#            vLLM con Qwen2.5 dentro de la clínica (ruta privada del Cap. 4). Se configura con LLM_URL.
+LLM_BACKEND = os.getenv("LLM_BACKEND", "anthropic")          # anthropic | openai (vllm = alias)
 MODELO_PEQUENO = os.getenv("MODELO_PEQUENO", "claude-haiku-5-5")
 MODELO_GRANDE = os.getenv("MODELO_GRANDE", "claude-sonnet-5-5")
-VLLM_URL = os.getenv("VLLM_URL", "http://localhost:8000/v1")  # ruta privada (Cap. 3/4)
+LLM_URL = os.getenv("LLM_URL") or os.getenv("VLLM_URL") or "http://localhost:8000/v1"
+LLM_API_KEY = os.getenv("LLM_API_KEY", "")
+VLLM_URL = LLM_URL
 
 # --- Umbrales del Cap. 1 --------------------------------------------------
 UMBRAL_BAJO = float(os.getenv("UMBRAL_BAJO", "0.15"))     # score < 0,15 -> «bajo» directo
@@ -46,10 +51,14 @@ UMBRAL_ALTO = float(os.getenv("UMBRAL_ALTO", "0.85"))     # score >= 0,85 -> «r
 CORTE_FINAL = float(os.getenv("CORTE_FINAL", "0.5"))      # score final >= corte -> «revisar»
 
 # Salida máxima por llamada (Cap. 2: 40 tokens pequeño; 300/600 grande)
-MAX_TOKENS_PEQUENO = int(os.getenv("MAX_TOKENS_PEQUENO", "60"))
-MAX_TOKENS_GRANDE = int(os.getenv("MAX_TOKENS_GRANDE", "600"))
+# Con backend openai los modelos con "razonamiento" (p. ej. Gemini) gastan tokens de salida pensando:
+# se da más margen para que no se corte la respuesta.
+_ES_OPENAI = LLM_BACKEND in ("openai", "vllm")
+MAX_TOKENS_PEQUENO = int(os.getenv("MAX_TOKENS_PEQUENO", "1024" if _ES_OPENAI else "60"))
+MAX_TOKENS_GRANDE = int(os.getenv("MAX_TOKENS_GRANDE", "2048" if _ES_OPENAI else "600"))
 
 HILOS = int(os.getenv("HILOS", "6"))
+PAUSA_ENTRE_LLAMADAS = float(os.getenv("PAUSA_ENTRE_LLAMADAS", "0"))  # segundos (capas gratuitas)
 
 # --- Regla de tarifa (sin IA). None = autodetectar campos ------------------
 # Si `python src/main.py explorar` muestra otros nombres, ajústalos aquí o en .env
