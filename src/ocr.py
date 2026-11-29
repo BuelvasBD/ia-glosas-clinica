@@ -6,6 +6,7 @@ instalado o devuelve muy poco texto (se contabilizan esos tokens aparte).
 """
 import base64
 import io
+import os
 
 import config
 
@@ -15,6 +16,9 @@ MIN_CARACTERES = 60   # menos que esto = Tesseract no leyó nada útil
 def ocr_tesseract(imagen_bytes):
     import pytesseract
     from PIL import Image, ImageOps
+
+    if os.getenv("TESSERACT_CMD"):  # p. ej. C:\\Program Files\\Tesseract-OCR\\tesseract.exe
+        pytesseract.pytesseract.tesseract_cmd = os.getenv("TESSERACT_CMD")
 
     img = Image.open(io.BytesIO(imagen_bytes))
     img = ImageOps.grayscale(img)
@@ -35,8 +39,32 @@ def _tipo_mime(imagen_bytes):
     return "image/png"
 
 
+INSTRUCCION_OCR = ("Transcribe literalmente todo el texto de esta historia clínica escaneada. "
+                   "Solo el texto, sin comentarios.")
+
+
+def ocr_multimodal_openai(imagen_bytes, modelo=None):
+    """Respaldo multimodal por API compatible con OpenAI (p. ej. Gemini). Devuelve (texto, uso)."""
+    from clasificador import BackendOpenAI
+
+    b = BackendOpenAI()
+    url = f"data:{_tipo_mime(imagen_bytes)};base64,{base64.b64encode(imagen_bytes).decode()}"
+    d = b._post({
+        "model": os.getenv("MODELO_OCR") or config.MODELO_PEQUENO, "max_tokens": 8000, "temperature": 0,
+        "messages": [{"role": "user", "content": [
+            {"type": "text", "text": INSTRUCCION_OCR},
+            {"type": "image_url", "image_url": {"url": url}},
+        ]}],
+    })
+    texto = d["choices"][0]["message"].get("content") or ""
+    uso = d.get("usage") or {}
+    return texto, {"entrada": uso.get("prompt_tokens", 0), "salida": uso.get("completion_tokens", 0)}
+
+
 def ocr_multimodal(imagen_bytes, modelo=None):
     """Transcribe la imagen con el modelo (respaldo). Devuelve (texto, uso)."""
+    if config.LLM_BACKEND in ("openai", "vllm"):
+        return ocr_multimodal_openai(imagen_bytes, modelo)
     import anthropic
 
     cliente = anthropic.Anthropic()
@@ -49,8 +77,7 @@ def ocr_multimodal(imagen_bytes, modelo=None):
                 {"type": "image", "source": {
                     "type": "base64", "media_type": _tipo_mime(imagen_bytes),
                     "data": base64.b64encode(imagen_bytes).decode()}},
-                {"type": "text", "text": "Transcribe literalmente todo el texto de esta historia clínica escaneada. "
-                                         "Solo el texto, sin comentarios."},
+                {"type": "text", "text": INSTRUCCION_OCR},
             ],
         }],
     )
@@ -77,7 +104,10 @@ def ocr(imagenes, permitir_respaldo=True):
             partes.append(t)
             uso["entrada"] += u["entrada"]
             uso["salida"] += u["salida"]
-        return "\n".join(partes), "multimodal", uso
+        texto_mm = "\n".join(partes)
+        if len(texto_mm.strip()) < MIN_CARACTERES:
+            raise RuntimeError("el respaldo multimodal devolvió muy poco texto")
+        return texto_mm, "multimodal", uso
     except Exception as e:
-        print(f"  [ocr] respaldo multimodal falló ({e}); se conserva lo que leyó Tesseract")
+        print(f"  [ocr] ATENCIÓN: respaldo multimodal falló ({e}); se conserva lo que leyó Tesseract")
         return texto, "tesseract-spa-parcial", uso

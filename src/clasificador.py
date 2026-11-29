@@ -154,20 +154,29 @@ def nuevo_registro(historia):
 
 
 # --- flujo por historia ---------------------------------------------------
-def clasificar(historia, backend, umbral_bajo=None, umbral_alto=None):
+def clasificar(historia, backend, umbral_bajo=None, umbral_alto=None, previo=None):
+    """previo: registro anterior de la misma historia; si su paso 2 es válido para el mismo texto,
+    se reutiliza (no se vuelve a llamar al modelo pequeño) y solo se recalcula el ruteo y el paso 3."""
     ub = config.UMBRAL_BAJO if umbral_bajo is None else umbral_bajo
     ua = config.UMBRAL_ALTO if umbral_alto is None else umbral_alto
     reg = nuevo_registro(historia)
 
+    reusable = (previo and previo.get("score_pequeno") is not None and previo["palabras"] == reg["palabras"]
+                and reg["palabras"] > 0 and not any(e.startswith("pequeno") for e in previo.get("errores", [])))
+    if reusable:
+        reg["score_pequeno"], reg["causa_pequeno"] = previo["score_pequeno"], previo["causa_pequeno"]
+        reg["tokens"]["pequeno"] = list(previo["tokens"]["pequeno"])
+        reg["modelos"].append(config.MODELO_PEQUENO)
     # Paso 2: modelo pequeño (100 %)
-    try:
+    else:
+      try:
         txt, ti, to = backend.llamar(config.MODELO_PEQUENO, SISTEMA, mensaje_usuario(historia, INSTR_PEQUENO),
                                      config.MAX_TOKENS_PEQUENO)
         reg["tokens"]["pequeno"] = [ti, to]
         reg["modelos"].append(config.MODELO_PEQUENO)
         d = parsear_json(txt)
         reg["score_pequeno"], reg["causa_pequeno"] = d["s"], causa_api(d.get("c"))
-    except Exception as e:  # sin score del pequeño: se trata como dudosa
+      except Exception as e:  # sin score del pequeño: se trata como dudosa
         reg["errores"].append(f"pequeno: {e}")
         reg["score_pequeno"] = 0.5
 

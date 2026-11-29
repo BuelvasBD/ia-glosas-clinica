@@ -101,7 +101,8 @@ def cmd_descargar(a):
 
     def _bajar(item):
         hid = normalizar(item)["id"]
-        if hid in previas and previas[hid]["texto"] and previas[hid].get("origen_texto") != "error" and not a.rehacer:
+        if hid in previas and len(previas[hid]["texto"].split()) >= 30 and previas[hid].get("origen_texto") != "error" \
+                and not a.rehacer:
             return previas[hid]
         crudo = dict(item)
         try:
@@ -134,6 +135,10 @@ def cmd_descargar(a):
     esc = sum(h["escaneada"] for h in salida)
     vacias = [h["id"] for h in salida if len(h["texto"].split()) < 30]
     errores = [h["id"] for h in salida if h.get("origen_texto") == "error"]
+    sin_ocr = [h["id"] for h in salida if h["escaneada"] and len(h["texto"].split()) < 30]
+    if sin_ocr:
+        print(f"ATENCIÓN: {len(sin_ocr)} escaneadas SIN texto tras el OCR: {sin_ocr[:10]}. ¿Tesseract instalado? "
+              f"Vuelve a ejecutar `descargar` (reintenta solo esas).")
     if errores:
         print(f"ATENCIÓN: {len(errores)} historias con error {errores[:20]}: vuelve a ejecutar `descargar` (reintenta solo esas).")
     print(f"Guardadas {len(salida)} historias ({esc} escaneadas con OCR) y tarifas.")
@@ -152,7 +157,8 @@ def cmd_clasificar(a):
     if not historias:
         sys.exit("Primero: python src/main.py descargar")
     regla = ReglaTarifa(leer_json(config.ARCHIVO_TARIFAS, {}))
-    previos = {r["id"]: r for r in leer_json(config.ARCHIVO_PREDICCIONES, [])} if not a.rehacer else {}
+    anteriores = {r["id"]: r for r in leer_json(config.ARCHIVO_PREDICCIONES, [])}
+    previos = {} if (a.rehacer or a.reusar_pequeno) else anteriores
     pendientes = [h for h in historias if h["id"] not in previos or previos[h["id"]]["errores"]]
     if a.limite:
         pendientes = pendientes[: a.limite]
@@ -167,7 +173,8 @@ def cmd_clasificar(a):
         guardar_json(config.ARCHIVO_USO, resumen_uso(regs))
 
     with ThreadPoolExecutor(max_workers=config.HILOS) as ex:
-        futuros = {ex.submit(clasificar, h, backend): h for h in pendientes}
+        futuros = {ex.submit(clasificar, h, backend, None, None,
+                             anteriores.get(h["id"]) if a.reusar_pequeno else None): h for h in pendientes}
         for i, f in enumerate(as_completed(futuros), 1):
             registros[f.result()["id"]] = f.result()
             if i % 20 == 0:
@@ -285,6 +292,8 @@ def main(argv=None):
     c = sub.add_parser("clasificar")
     c.add_argument("--rehacer", action="store_true", help="ignora resultados previos (vuelve a gastar tokens)")
     c.add_argument("--limite", type=int, help="clasificar solo N historias (prueba)")
+    c.add_argument("--reusar-pequeno", action="store_true",
+                   help="reutiliza el score del modelo pequeño ya calculado (mismo texto) y rehace ruteo + paso 3")
     e = sub.add_parser("enviar")
     e.add_argument("--corte", type=float, help="score final mínimo para «revisar» (defecto 0.5)")
     e.add_argument("--simular", action="store_true")

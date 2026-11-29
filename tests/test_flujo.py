@@ -14,6 +14,16 @@ from historias import normalizar  # noqa: E402
 from tarifas import ReglaTarifa  # noqa: E402
 
 
+@pytest.fixture(autouse=True)
+def modelos_distintos(monkeypatch):
+    """Las pruebas no dependen del .env del usuario (que puede usar el mismo modelo en ambos pasos)."""
+    monkeypatch.setattr(config, "MODELO_PEQUENO", "modelo-pequeno-prueba")
+    monkeypatch.setattr(config, "MODELO_GRANDE", "modelo-grande-prueba")
+    monkeypatch.setattr(config, "UMBRAL_BAJO", 0.15)
+    monkeypatch.setattr(config, "UMBRAL_ALTO", 0.85)
+    monkeypatch.setattr(config, "CORTE_FINAL", 0.5)
+
+
 class BackendFalso:
     """Devuelve scores preprogramados por id; registra qué modelo vio cada historia."""
 
@@ -21,11 +31,13 @@ class BackendFalso:
         self.sp, self.gr = scores_pequeno, grande or {}
         self.falla_grande, self.falla_pequeno = falla_grande, falla_pequeno
         self.vistos = {config.MODELO_PEQUENO: [], config.MODELO_GRANDE: []}
+        self.llamadas_pequeno = 0
 
     def llamar(self, modelo, sistema, usuario, max_tokens):
         hid = int(usuario.split("ID=")[1].split("\n")[0])
         self.vistos[modelo].append(hid)
         if modelo == config.MODELO_PEQUENO:
+            self.llamadas_pequeno += 1
             if self.falla_pequeno:
                 raise RuntimeError("timeout")
             return json.dumps({"s": self.sp[hid], "c": "cie10"}), 1000, 20
@@ -175,3 +187,20 @@ def test_valor_no_confunde_cie10_facturado():
     from tarifas import _campo_valor
     assert _campo_valor({"cie10_facturado": "J18.9", "procedimiento": "890201", "valor_cop": 185000}) == "valor_cop"
     assert _campo_valor({"cie10_facturado": "J18.9"}) is None
+
+
+def test_reusar_pequeno_no_vuelve_a_llamarlo(monkeypatch):
+    b = BackendFalso({1: 0.95})
+    previo = clasificar(historia(1), b)
+    assert previo["etapa"] == "pequeno_alto" and b.llamadas_pequeno == 1
+    monkeypatch.setattr(config, "UMBRAL_ALTO", 1.01)   # todo lo marcado pasa al paso 3
+    r = clasificar(historia(1), b, previo=previo)
+    assert b.llamadas_pequeno == 1 and r["etapa"] == "grande" and r["tokens"]["pequeno"] == previo["tokens"]["pequeno"]
+
+
+def test_ocr_cae_al_respaldo_si_no_hay_tesseract(monkeypatch):
+    import ocr
+    monkeypatch.setattr(ocr, "ocr_tesseract", lambda b: (_ for _ in ()).throw(RuntimeError("tesseract no instalado")))
+    monkeypatch.setattr(ocr, "ocr_multimodal", lambda b, modelo=None: ("Paciente con neumonía " * 10, {"entrada": 900, "salida": 60}))
+    texto, metodo, uso = ocr.ocr([b"img"])
+    assert metodo == "multimodal" and uso == {"entrada": 900, "salida": 60} and "neumonía" in texto
