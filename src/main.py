@@ -158,14 +158,23 @@ def cmd_clasificar(a):
         sys.exit("Primero: python src/main.py descargar")
     regla = ReglaTarifa(leer_json(config.ARCHIVO_TARIFAS, {}))
     anteriores = {r["id"]: r for r in leer_json(config.ARCHIVO_PREDICCIONES, [])}
-    previos = {} if (a.rehacer or a.reusar_pequeno) else anteriores
+    if a.rehacer:
+        previos = {}
+    elif a.reusar_pequeno:
+        # se reanuda: solo se saltan las ya clasificadas con los umbrales y el modelo grande actuales
+        actuales = [config.UMBRAL_BAJO, config.UMBRAL_ALTO, config.MODELO_GRANDE]
+        palabras = {h["id"]: len(h["texto"].split()) for h in historias}
+        previos = {i: r for i, r in anteriores.items()
+                   if r.get("umbrales") == actuales and r["palabras"] == palabras.get(i) and not r["errores"]}
+    else:
+        previos = anteriores
     pendientes = [h for h in historias if h["id"] not in previos or previos[h["id"]]["errores"]]
     if a.limite:
         pendientes = pendientes[: a.limite]
     print(f"Clasificando {len(pendientes)} historias (ya hechas: {len(historias) - len(pendientes)}) "
           f"con {config.MODELO_PEQUENO} / {config.MODELO_GRANDE} [{config.LLM_BACKEND}]")
     backend = crear_backend()
-    registros = dict(previos)
+    registros = dict(anteriores) if a.reusar_pequeno else dict(previos)
 
     def guardar():
         regs = sorted(registros.values(), key=lambda r: r["id"])
@@ -177,7 +186,7 @@ def cmd_clasificar(a):
                              anteriores.get(h["id"]) if a.reusar_pequeno else None): h for h in pendientes}
         for i, f in enumerate(as_completed(futuros), 1):
             registros[f.result()["id"]] = f.result()
-            if i % 20 == 0:
+            if i % 10 == 0:
                 guardar()
                 print(f"  {i}/{len(pendientes)}")
 

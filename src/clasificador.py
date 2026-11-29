@@ -87,6 +87,11 @@ class BackendOpenAI:
             r = self.s.post(f"{self.url}/chat/completions", timeout=600, json=cuerpo)
             if r.status_code in (429, 500, 502, 503, 504) and intento < 7:
                 ra = r.headers.get("retry-after")
+                detalle = r.text[:160].replace("\n", " ")
+                print(f"  [{cuerpo.get('model')}] {r.status_code}: el proveedor pide esperar "
+                      f"(intento {intento + 1}/7). {detalle}", flush=True)
+                if r.status_code == 429 and ("per day" in r.text.lower() or "perday" in r.text.lower()):
+                    raise RuntimeError(f"cuota DIARIA agotada para {cuerpo.get('model')}: cambia de modelo")
                 time.sleep(float(ra) if ra and ra.replace(".", "").isdigit() else espera)
                 espera = min(espera * 2, 60)
                 continue
@@ -149,6 +154,7 @@ def nuevo_registro(historia):
         "score_grande": None, "causa_grande": None, "evidencia": None,
         "score_final": None, "causa": None, "modelos": [],
         "tokens": {"pequeno": [0, 0], "grande": [0, 0], "ocr": list(historia.get("tokens_ocr", [0, 0]))},
+        "umbrales": [config.UMBRAL_BAJO, config.UMBRAL_ALTO, config.MODELO_GRANDE],
         "errores": [],
     }
 
