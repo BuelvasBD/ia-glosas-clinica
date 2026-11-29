@@ -264,3 +264,27 @@ def resumen_uso(registros):
     out["reparto_etapas"] = reparto
     out["modelos"] = {"pequeno": config.MODELO_PEQUENO, "grande": config.MODELO_GRANDE, "backend": config.LLM_BACKEND}
     return out
+
+
+def prioridad(reg):
+    """Orden de la cola del auditor: primero la regla de tarifa (determinística), luego el riesgo de la IA."""
+    t = reg.get("tarifa") or {}
+    return (1 if t.get("aplica") else 0,
+            reg.get("score_final") or 0,
+            reg.get("score_grande") if reg.get("score_grande") is not None else -1,
+            reg.get("score_pequeno") or 0)
+
+
+def predicciones_top(regs, n):
+    """Marca «revisar» solo las n historias de mayor prioridad (cola ordenada por riesgo, Cap. 1)."""
+    orden = sorted(regs, key=prioridad, reverse=True)
+    arriba = {r["id"] for r in orden[:n]}
+    preds = []
+    for r in regs:
+        p = a_prediccion(r, corte=-1 if r["id"] in arriba else 2)  # fuerza revisar/bajo
+        if r["id"] not in arriba:
+            p["riesgo"], p["causa"] = "bajo", None
+        elif not p["causa"]:
+            p["causa"] = r.get("causa_grande") or r.get("causa_pequeno")
+        preds.append(p)
+    return preds

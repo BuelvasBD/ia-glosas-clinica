@@ -204,3 +204,14 @@ def test_ocr_cae_al_respaldo_si_no_hay_tesseract(monkeypatch):
     monkeypatch.setattr(ocr, "ocr_multimodal", lambda b, modelo=None: ("Paciente con neumonía " * 10, {"entrada": 900, "salida": 60}))
     texto, metodo, uso = ocr.ocr([b"img"])
     assert metodo == "multimodal" and uso == {"entrada": 900, "salida": 60} and "neumonía" in texto
+
+
+def test_top_n_marca_solo_las_mas_riesgosas():
+    from clasificador import predicciones_top
+    b = BackendFalso({i: s for i, s in enumerate([0.95, 0.9, 0.05, 0.5, 0.99], start=1)},
+                     grande={4: ("revisar", 0.6)})
+    regs = [clasificar(historia(i), b) for i in range(1, 6)]
+    regs[2]["tarifa"] = {"aplica": True}            # la regla de tarifa va primero aunque la IA diga bajo
+    preds = {p["id"]: p for p in predicciones_top(regs, 2)}
+    assert [i for i, p in preds.items() if p["riesgo"] == "revisar"] == [3, 5]
+    assert preds[3]["causa"] == "tarifa_contrato" and len(preds) == 5

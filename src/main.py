@@ -227,7 +227,12 @@ def cmd_enviar(a):
     if len(regs) != config.TOTAL_HISTORIAS:
         sys.exit(f"Hay {len(regs)} predicciones; la API exige {config.TOTAL_HISTORIAS} juntas.")
     corte = config.CORTE_FINAL if a.corte is None else a.corte
-    preds = [a_prediccion(r, corte) for r in regs]
+    if a.top:
+        from clasificador import predicciones_top
+        preds = predicciones_top(regs, a.top)
+        corte = f"top {a.top}"
+    else:
+        preds = [a_prediccion(r, corte) for r in regs]
     n_rev = sum(p["riesgo"] == "revisar" for p in preds)
     hoy = dt.date.today().isoformat()
     usados = sum(1 for e in _envios() if e["fecha"].startswith(hoy))
@@ -293,6 +298,24 @@ def cmd_probar(a):
         print(f"{modelo}: {txt.strip()[:200]!r} | tokens {ti}/{to} | JSON -> {parsear_json(txt)}")
 
 
+def cmd_diagnostico(a):
+    """Distribución de scores, regla de tarifa y cuántas quedarían en «revisar» según el corte o el top N."""
+    from collections import Counter
+    from clasificador import prioridad
+    regs = leer_json(config.ARCHIVO_PREDICCIONES)
+    tar = [r for r in regs if (r.get("tarifa") or {}).get("aplica")]
+    print(f"Regla de tarifa marca: {len(tar)} historias")
+    print("score_final (redondeado):", dict(sorted(Counter(round(r["score_final"], 1) for r in regs).items())))
+    print("score_grande:", dict(sorted(Counter(round(r["score_grande"], 1) for r in regs
+                                                if r.get("score_grande") is not None).items())))
+    print("score_pequeno:", dict(sorted(Counter(round(r["score_pequeno"], 1) for r in regs).items())))
+    print("etapas:", dict(Counter(r["etapa"] for r in regs)))
+    print("causas (todas):", dict(Counter(r.get("causa") for r in regs)))
+    orden = sorted(regs, key=prioridad, reverse=True)
+    for n in (25, 30, 35, 40, 45, 50, 60):
+        print(f"top {n}: prioridad mínima {prioridad(orden[n - 1])}")
+
+
 def cmd_todo(a):
     cmd_descargar(a)
     cmd_clasificar(a)
@@ -318,20 +341,24 @@ def main(argv=None):
     e.add_argument("--corte", type=float, help="score final mínimo para «revisar» (defecto 0.5)")
     e.add_argument("--simular", action="store_true")
     e.add_argument("--si", action="store_true")
+    e.add_argument("--top", type=int, help="marca «revisar» solo las N historias de mayor riesgo")
     sub.add_parser("mejor")
     sub.add_parser("modelos", help="lista los modelos del proveedor (backend openai)")
     sub.add_parser("probar", help="una llamada de prueba a cada modelo")
+    sub.add_parser("diagnostico", help="distribución de scores y regla de tarifa")
     t = sub.add_parser("todo")
     t.add_argument("--rehacer", action="store_true")
     t.add_argument("--limite", type=int)
     t.add_argument("--corte", type=float)
     t.add_argument("--simular", action="store_true")
     t.add_argument("--si", action="store_true")
+    t.add_argument("--top", type=int)
     a = p.parse_args(argv)
     {"registrar": cmd_registrar, "explorar": cmd_explorar, "descargar": cmd_descargar,
      "clasificar": cmd_clasificar, "enviar": cmd_enviar, "mejor": cmd_mejor, "todo": cmd_todo,
-     "modelos": cmd_modelos, "probar": cmd_probar}[a.cmd](a)
+     "modelos": cmd_modelos, "probar": cmd_probar, "diagnostico": cmd_diagnostico}[a.cmd](a)
 
 
 if __name__ == "__main__":
     main()
+
